@@ -9,16 +9,16 @@ const academicPosts = (await getCollection('blog'))
 
 const overviewSections = [
   {
-    code: '01 · ENSINO SUPERIOR & TÉCNICO',
+    code: 'ENSINO SUPERIOR & TÉCNICO',
     title: 'Graduação & Técnico',
     href: '/academico/formacao/',
     highlight: 'FATEC Tatuapé · ETEC-SP · FATEC-SP',
     summary:
-      'Formação institucional em Gestão Empresarial (conclusão em Dez/2026), base técnica pela ETEC-SP e fundamentos em Análise e Desenvolvimento de Sistemas pela FATEC-SP.',
+      'Graduação em Gestão Empresarial (conclusão em Dez/2026), ensino técnico pela ETEC-SP e fundamentos em Análise e Desenvolvimento de Sistemas pela FATEC-SP.',
     cta: 'Ver formação'
   },
   {
-    code: '02 · ESPECIALIZAÇÕES',
+    code: 'ESPECIALIZAÇÕES',
     title: 'Cursos & Especializações',
     href: '/academico/cursos/',
     highlight: 'HUB Sampa Games · CULTSP PRO · FM2S',
@@ -27,7 +27,7 @@ const overviewSections = [
     cta: 'Ver cursos'
   },
   {
-    code: '03 · EXAMES & CREDENCIAIS',
+    code: 'EXAMES & CREDENCIAIS',
     title: 'Certificações',
     href: '/academico/certificacoes/',
     highlight: 'TOEIC 980/990 · Black & Green Belt',
@@ -40,7 +40,7 @@ const overviewSections = [
 
 <HubLayout
   title="Acadêmico — Visão Geral"
-  description="Resumo executivo do pilar acadêmico de Rafael Aguiar — Graduação & Técnico, Cursos & Especializações e Certificações."
+  description="Formação acadêmica, cursos de especialização e certificações de Rafael Aguiar — FATEC Tatuapé, ETEC-SP, TOEIC 980 e Black Belt Six Sigma."
   theme="academico"
   subNav={PILLAR_SUBNAV.academico}
 >
@@ -49,33 +49,20 @@ const overviewSections = [
     <div class="max-w-2xl space-y-3">
       <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
         <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
-        <span>pilar acadêmico · visão geral</span>
+        <span>acadêmico · visão geral</span>
       </div>
       <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
         Formação, Cursos &amp; Certificações
       </h1>
       <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
-        Panorama estruturado da minha trajetória formativa — combinando gestão empresarial,
-        fundamentos em computação, melhoria contínua (Lean Six Sigma), proficiência em inglês e
-        especializações criativas em games e narrativa.
+        Trajetória formativa que combina gestão empresarial, fundamentos em computação, melhoria
+        contínua (Lean Six Sigma), proficiência em inglês e especializações em games e narrativa.
       </p>
     </div>
   </div>
 
   <!-- 3 Cards-Resumo Executivos -->
-  <section aria-labelledby="academico-resumo-heading" class="space-y-5">
-    <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-          estrutura por nível
-        </p>
-        <h2 id="academico-resumo-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
-          Frentes de formação
-        </h2>
-      </div>
-      <span class="font-mono text-xs text-[var(--text-secondary)]">3 sub-seções</span>
-    </div>
-
+  <section aria-label="Frentes de formação">
     <div class="grid gap-5 md:grid-cols-3">
       {overviewSections.map((sec) => (
         <a

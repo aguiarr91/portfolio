@@ -5,7 +5,7 @@ import { PILLAR_SUBNAV } from '../utils/pillars';
 const disciplineCards = [
   {
     id: 'gamedev',
-    tag: '01 · GAME DEV',
+    tag: 'GAME DEV',
     meta: 'Marmita Express · Trunfinho · Protótipos',
     title: 'Game Dev',
     summary:
@@ -15,7 +15,7 @@ const disciplineCards = [
   },
   {
     id: 'escrita',
-    tag: '02 · ESCRITA',
+    tag: 'ESCRITA',
     meta: 'Gregório · Lia · Estrutura Narrativa',
     title: 'Escrita',
     summary:
@@ -25,7 +25,7 @@ const disciplineCards = [
   },
   {
     id: 'estante',
-    tag: '03 · ESTANTE',
+    tag: 'ESTANTE',
     meta: 'Discos · Filmes · Livros · Mangás',
     title: 'Estante',
     summary:
@@ -35,7 +35,7 @@ const disciplineCards = [
   },
   {
     id: 'setup',
-    tag: '04 · SETUP',
+    tag: 'SETUP',
     meta: 'Obsidian · foobar2000 · Linux & Código',
     title: 'Setup',
     summary:
@@ -48,7 +48,7 @@ const disciplineCards = [
 
 <HubLayout
   title="Hobbies — Visão Geral"
-  description="Laboratório criativo de Rafael Aguiar organizado por disciplina — Game Dev, Escrita, Estante Cultural e Setup."
+  description="Projetos independentes e interesses criativos de Rafael Aguiar — Game Dev, Escrita, Estante Cultural e Setup."
   theme="hobbies"
   subNav={PILLAR_SUBNAV.hobbies}
 >
@@ -57,32 +57,20 @@ const disciplineCards = [
     <div class="max-w-2xl space-y-3">
       <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
         <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
-        <span>pilar hobbies · visão geral</span>
+        <span>hobbies · visão geral</span>
       </div>
       <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
         Hobbies &amp; Laboratório Criativo
       </h1>
       <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
-        Espaço autoral organizado por disciplina — desenvolvimento de jogos, escrita especulativa,
-        curadoria cultural e ferramentas que sustentam meu fluxo criativo fora do ambiente corporativo.
+        Jogos independentes, ficção especulativa, referências culturais e as ferramentas que
+        acompanham meus projetos fora do ambiente corporativo.
       </p>
     </div>
   </div>
 
   <!-- Grade das 4 Disciplinas -->
-  <section aria-labelledby="disciplinas-heading" class="space-y-5">
-    <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-          estrutura por disciplina
-        </p>
-        <h2 id="disciplinas-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
-          Frentes criativas
-        </h2>
-      </div>
-      <span class="font-mono text-xs text-[var(--text-secondary)]">4 seções</span>
-    </div>
-
+  <section aria-label="Projetos e interesses">
     <div class="grid gap-6 md:grid-cols-2">
       {disciplineCards.map((card) => (
         <article class="group surface-card rounded-xl overflow-hidden flex flex-col justify-between transition-colors hover:border-[var(--accent-light)]">

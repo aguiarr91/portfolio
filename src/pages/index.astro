@@ -17,31 +17,31 @@ const pillarList: {
 }[] = [
   {
     id: 'profissional',
-    eyebrow: '01 · Carreira',
+    eyebrow: 'Carreira',
     title: 'Profissional',
     href: '/cv/',
     cta: 'Explorar currículo'
   },
   {
     id: 'academico',
-    eyebrow: '02 · Pesquisa',
+    eyebrow: 'Formação',
     title: 'Acadêmico',
     href: '/academico/',
-    cta: 'Ver produção acadêmica'
+    cta: 'Ver formação'
   },
   {
     id: 'hobbies',
-    eyebrow: '03 · Autoral',
+    eyebrow: 'Projetos & Cultura',
     title: 'Hobbies',
     href: '/hobbies/',
-    cta: 'Abrir laboratório'
+    cta: 'Explorar projetos'
   }
 ];
 ---
 
 <HubLayout
   title="aguiarr."
-  description="Rafael Aguiar — Business Intelligence, Engenharia de Dados & Sistemas Interativos. Hub pessoal com currículo dinâmico, estudos acadêmicos, games e blog."
+  description="Rafael Aguiar — Business Intelligence, Engenharia de Dados & Sistemas Interativos. Trajetória profissional, formação acadêmica, jogos independentes e blog."
   theme="neutro"
 >
   <!-- Hero Compacto no Topo Escuro (#18181B) -->
@@ -88,22 +88,8 @@ const pillarList: {
     </div>
   </div>
 
-  <!-- Os 3 Pilares do Hub -->
-  <section aria-labelledby="pilares-heading" class="space-y-5">
-    <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-          arquitetura do hub
-        </p>
-        <h2 id="pilares-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
-          Os três pilares
-        </h2>
-      </div>
-      <p class="text-sm text-[var(--text-secondary)]">
-        Cada área assume sua própria identidade cromática ao navegar.
-      </p>
-    </div>
-
+  <!-- Profissional, Acadêmico e Hobbies -->
+  <section aria-label="Áreas principais">
     <div class="grid gap-4 md:grid-cols-3">
       {pillarList.map((pillar) => (
         <a
@@ -159,20 +145,15 @@ const pillarList: {
   <!-- Últimas do Blog -->
   <section aria-labelledby="blog-heading" class="mt-14 space-y-5">
     <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
-          blog
-        </p>
-        <h2 id="blog-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
-          Últimas do blog
-        </h2>
-      </div>
+      <h2 id="blog-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Últimas do blog
+      </h2>
       <a
         href="/blog/"
         class="font-mono text-xs font-medium hover:underline underline-offset-4"
         style="color: var(--accent-light);"
       >
-        ver blog ({allPosts.length}) →
+        ver todos →
       </a>
     </div>
 

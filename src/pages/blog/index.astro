@@ -10,7 +10,7 @@ const posts = (await getCollection('blog')).sort(
 
 <HubLayout
   title="Blog"
-  description="Blog e ensaios curtos de aguiarr.com organizados entre os pilares Profissional, Acadêmico e Hobbies."
+  description="Textos e ensaios curtos de Rafael Aguiar sobre engenharia de dados, estudos acadêmicos, games e projetos autorais."
   theme="neutro"
 >
   <div slot="hero" class="w-full">
@@ -23,14 +23,14 @@ const posts = (await getCollection('blog')).sort(
         Blog &amp; Ensaios Curtos
       </h1>
       <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
-        Registros práticos de engenharia, fichamentos de estudo e relatos de experimentos.
-        Ao abrir cada texto, o site assume automaticamente o tema cromático do seu pilar.
+        Registros práticos de engenharia de dados, fichamentos de estudo e relatos de experimentos
+        em programação, jogos e escrita.
       </p>
     </div>
   </div>
 
-  <!-- Filtros por Pilar -->
-  <div class="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar publicações por pilar">
+  <!-- Filtros por Assunto -->
+  <div class="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar publicações por assunto">
     <button
       type="button"
       data-filter="all"
