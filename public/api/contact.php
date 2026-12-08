@@ -8,8 +8,6 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = [
     'https://aguiarr.com',
     'https://www.aguiarr.com',
-    'https://2qns.com',
-    'https://www.2qns.com',
 ];
 if (in_array($origin, $allowedOrigins, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);

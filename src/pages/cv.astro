@@ -18,7 +18,7 @@ const clientPayload = {
   profiles: cv.profiles,
   items: allItemDefinitions,
   baseUrl: 'https://aguiarr.com/cv/',
-  shortBaseUrl: 'https://2qns.com/cv/'
+  shortBaseUrl: 'https://aguiarr.com/cv/'
 };
 
 const isDefault = (tags: string[]) => tags.includes('default');
@@ -929,7 +929,7 @@ const defaultCounts = {
 
       function buildShareableUrl() {
         if (savedShortSlug) {
-          const shortBase = payload.shortBaseUrl || 'https://2qns.com/cv/';
+          const shortBase = payload.shortBaseUrl || 'https://aguiarr.com/cv/';
           return `${shortBase}?s=${encodeURIComponent(savedShortSlug)}`;
         }
         return buildQueryShareableUrl();
@@ -1181,7 +1181,7 @@ const defaultCounts = {
           savedShortSlug = data.slug;
           if (shortSlugInput) shortSlugInput.value = savedShortSlug;
           if (shareUrlInput) shareUrlInput.value = buildShareableUrl();
-          setShortLinkStatus(`Link curto salvo com sucesso: https://2qns.com/cv/?s=${savedShortSlug}`, 'success');
+          setShortLinkStatus(`Link curto salvo com sucesso: https://aguiarr.com/cv/?s=${savedShortSlug}`, 'success');
         } catch (err) {
           savedShortSlug = null;
           if (shareUrlInput) shareUrlInput.value = buildQueryShareableUrl();

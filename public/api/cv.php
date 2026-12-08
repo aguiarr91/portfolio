@@ -4,13 +4,11 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-// Permite chamadas entre aguiarr.com e 2qns.com
+// Permite chamadas a partir de aguiarr.com
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = [
     'https://aguiarr.com',
     'https://www.aguiarr.com',
-    'https://2qns.com',
-    'https://www.2qns.com',
 ];
 if (in_array($origin, $allowedOrigins, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);
