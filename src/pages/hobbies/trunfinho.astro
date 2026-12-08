@@ -1,0 +1,244 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+
+const mechanics = [
+  {
+    code: 'MECÂNICA 01',
+    title: 'Duelos Estilo Super Trunfo no Telegram',
+    description:
+      'Partidas ágeis em grupos ou chat privado comparando atributos táticos entre cartas, com pontuação, histórico de vitórias e mecânicas de risco.'
+  },
+  {
+    code: 'MECÂNICA 02',
+    title: 'Geração Procedural (+400 Cartas)',
+    description:
+      'Pipeline em Python que combina atributos balanceados, famílias temáticas e geração de retratos em pixel art para expandir o catálogo com consistência.'
+  },
+  {
+    code: 'MECÂNICA 03',
+    title: 'Economia, Coleção & Servidor Linux',
+    description:
+      'Persistência relacional em SQLite/PostgreSQL, pacotes de abertura, álbum de colecionador e operação contínua em servidor Linux próprio.'
+  }
+];
+
+const rarities = [
+  { tier: '01', name: 'Comum', rate: '48%', color: '#71717A', note: 'Base do baralho e cartas iniciais de coleção.' },
+  { tier: '02', name: 'Incomum', rate: '26%', color: '#0D9488', note: 'Atributos mais especializados para sinergias.' },
+  { tier: '03', name: 'Rara', rate: '14%', color: '#2563EB', note: 'Bordas distintas e picos fortes em um atributo.' },
+  { tier: '04', name: 'Épica', rate: '7%', color: '#9333EA', note: 'Cartas-chave que viram rodadas decisivas.' },
+  { tier: '05', name: 'Lendária', rate: '4%', color: '#D97706', note: 'Distribuição restrita e status de elite.' },
+  { tier: '06', name: 'Mítica / Sazonal', rate: '1%', color: '#DB2777', note: 'Edições limitadas ligadas a eventos e chefes.' }
+];
+
+const sampleCards = [
+  {
+    code: 'TR-042',
+    name: 'Capivara Tática',
+    rarity: 'Rara',
+    accent: '#2563EB',
+    stats: [
+      { k: 'ATQ', v: 74 },
+      { k: 'DEF', v: 88 },
+      { k: 'VEL', v: 62 },
+      { k: 'CAR', v: 95 }
+    ]
+  },
+  {
+    code: 'TR-198',
+    name: 'Pombo de Sé',
+    rarity: 'Épica',
+    accent: '#9333EA',
+    stats: [
+      { k: 'ATQ', v: 85 },
+      { k: 'DEF', v: 66 },
+      { k: 'VEL', v: 94 },
+      { k: 'CAR', v: 79 }
+    ]
+  },
+  {
+    code: 'TR-317',
+    name: 'Café Expresso 00h',
+    rarity: 'Lendária',
+    accent: '#F59E0B',
+    stats: [
+      { k: 'ATQ', v: 91 },
+      { k: 'DEF', v: 72 },
+      { k: 'VEL', v: 98 },
+      { k: 'CAR', v: 89 }
+    ]
+  },
+  {
+    code: 'TR-404',
+    name: 'Chefe: O Engarrafamento',
+    rarity: 'Mítica',
+    accent: '#EC4899',
+    stats: [
+      { k: 'ATQ', v: 96 },
+      { k: 'DEF', v: 99 },
+      { k: 'VEL', v: 18 },
+      { k: 'CAR', v: 92 }
+    ]
+  }
+];
+---
+
+<HubLayout
+  title="Trunfinho Bot — Hobbies"
+  description="Hotsite do Trunfinho Bot — card game procedural no Telegram com +400 cartas em pixel art, 6 níveis de raridade e chefes sazonais."
+  theme="hobbies"
+  subNav={PILLAR_SUBNAV.hobbies}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl space-y-3">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+          <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+          <span>bot procedural · telegram · +400 cartas em pixel art</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+          Trunfinho Bot
+        </h1>
+        <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+          Um card game colecionável e procedural rodando no Telegram, inspirado em Super Trunfo —
+          com mais de 400 cartas em pixel art, 6 níveis de raridade e batalhas contra chefes sazonais.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-[11px] shrink-0">
+        <span class="rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-zinc-300">Python</span>
+        <span class="rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-zinc-300">SQLite / Postgres</span>
+        <span class="rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[#EC4899]">Linux Server</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mecânicas Principais -->
+  <section aria-labelledby="mecanicas-heading" class="space-y-5">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        arquitetura &amp; jogo
+      </p>
+      <h2 id="mecanicas-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Como o Trunfinho funciona
+      </h2>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {mechanics.map((m) => (
+        <article class="surface-card rounded-lg p-5 border-t-2 space-y-2.5" style="border-top-color: var(--accent-light);">
+          <span class="badge-accent inline-block rounded px-2 py-0.5 text-[11px] font-medium">
+            {m.code}
+          </span>
+          <h3 class="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+            {m.title}
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {m.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sistema de 6 Raridades -->
+  <section aria-labelledby="raridades-heading" class="mt-12 space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        curva de progressão
+      </p>
+      <h2 id="raridades-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Sistema de 6 raridades
+      </h2>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+      {rarities.map((r) => (
+        <div class="surface-card rounded-lg p-4 space-y-2 border-l-4" style={`border-left-color: ${r.color};`}>
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <span class="font-bold text-[var(--text-primary)]">{r.tier} · {r.name}</span>
+            <span class="rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
+              {r.rate}
+            </span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            {r.note}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Chefes Sazonais -->
+  <section aria-labelledby="chefes-heading" class="mt-12">
+    <div class="surface-card rounded-xl p-6 sm:p-7 border-l-4 space-y-3" style="border-left-color: var(--accent-light);">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium">EVENTOS DE TEMPORADA</span>
+        <span class="font-mono text-xs text-[var(--text-secondary)]">coop &amp; ranking</span>
+      </div>
+      <h2 id="chefes-heading" class="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+        Chefes Sazonais
+      </h2>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        Periodicamente, chefes temáticos invadem os grupos do Telegram com barra de vida global,
+        regras especiais de atributo e recompensas exclusivas. Os jogadores combinam suas melhores
+        cartas para causar dano em rodadas diárias e desbloquear cartas <strong>Míticas / Sazonais</strong>
+        que marcam o histórico daquela temporada.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vitrine Visual de Exemplos de Cartas -->
+  <section aria-labelledby="vitrine-cartas-heading" class="mt-12 space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        amostra do catálogo
+      </p>
+      <h2 id="vitrine-cartas-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Vitrine visual de cartas
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      {sampleCards.map((card) => (
+        <article class="rounded-xl bg-[#18181B] text-[#FAFAFA] p-3.5 border border-zinc-800 flex flex-col justify-between" style={`border-top: 3px solid ${card.accent};`}>
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] mb-2.5">
+              <span class="text-zinc-400">{card.code}</span>
+              <span class="rounded px-1.5 py-0.5 font-semibold uppercase tracking-wider" style={`background-color: ${card.accent}22; color: ${card.accent};`}>
+                {card.rarity}
+              </span>
+            </div>
+
+            <!-- Quadro Pixel Art Placeholder -->
+            <div class="aspect-[4/3] rounded-md bg-zinc-900 border border-zinc-800 mb-3 flex items-center justify-center relative overflow-hidden">
+              <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="3" width="8" height="2" fill={card.accent} />
+                <rect x="3" y="5" width="10" height="6" fill={card.accent} opacity="0.85" />
+                <rect x="5" y="7" width="2" height="2" fill="#18181B" />
+                <rect x="9" y="7" width="2" height="2" fill="#18181B" />
+                <rect x="4" y="11" width="3" height="2" fill={card.accent} opacity="0.65" />
+                <rect x="9" y="11" width="3" height="2" fill={card.accent} opacity="0.65" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-sm font-bold text-[#FAFAFA] leading-snug mb-3">
+              {card.name}
+            </h3>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-1.5 pt-2.5 border-t border-zinc-800 font-mono text-[11px]">
+            {card.stats.map((st) => (
+              <div class="flex items-center justify-between rounded bg-zinc-900/90 px-2 py-1">
+                <dt class="text-zinc-400">{st.k}</dt>
+                <dd class="font-bold text-[#FAFAFA]">{st.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+</HubLayout>

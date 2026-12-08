@@ -1,0 +1,323 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+import shelfCatalog from '../../data/shelf.json';
+
+type ShelfCategory = 'discos' | 'filmes-series' | 'livros' | 'mangas-hqs';
+
+const categoryMeta: Record<ShelfCategory, { label: string; short: string }> = {
+  discos: { label: 'Discos', short: 'Disco' },
+  'filmes-series': { label: 'Filmes & Séries', short: 'Tela' },
+  livros: { label: 'Livros', short: 'Livro' },
+  'mangas-hqs': { label: 'Mangás & Quadrinhos', short: 'HQ / Mangá' }
+};
+
+const counts: Record<'all' | ShelfCategory, number> = {
+  all: shelfCatalog.length,
+  discos: shelfCatalog.filter((item) => item.category === 'discos').length,
+  'filmes-series': shelfCatalog.filter((item) => item.category === 'filmes-series').length,
+  livros: shelfCatalog.filter((item) => item.category === 'livros').length,
+  'mangas-hqs': shelfCatalog.filter((item) => item.category === 'mangas-hqs').length
+};
+---
+
+<HubLayout
+  title="Hobbies — Estante Cultural"
+  description="Estante Cultural de Rafael Aguiar — curadoria pessoal de discos, filmes e séries, livros e mangás & quadrinhos."
+  theme="hobbies"
+  subNav={PILLAR_SUBNAV.hobbies}
+>
+  <!-- Topo Escuro (#18181B) com acento Pink Neon (#EC4899) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>pilar hobbies · curadoria cultural · {shelfCatalog.length} obras</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Estante Cultural
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Um catálogo vivo de referências que alimentam meu repertório criativo: discos, filmes,
+        séries, livros e quadrinhos com notas curtas sobre o que me marcou em cada obra.
+      </p>
+    </div>
+  </div>
+
+  <!-- Barra de Filtros + Busca Instantânea -->
+  <section aria-label="Filtros da Estante Cultural" class="mb-8 space-y-4">
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por categoria">
+        <button
+          type="button"
+          data-shelf-filter="all"
+          aria-pressed="true"
+          class="shelf-filter-btn is-active inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+        >
+          <span>Todos</span>
+          <span class="opacity-70">({counts.all})</span>
+        </button>
+
+        <button
+          type="button"
+          data-shelf-filter="discos"
+          aria-pressed="false"
+          class="shelf-filter-btn inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+        >
+          <span>Discos</span>
+          <span class="opacity-70">({counts.discos})</span>
+        </button>
+
+        <button
+          type="button"
+          data-shelf-filter="filmes-series"
+          aria-pressed="false"
+          class="shelf-filter-btn inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+        >
+          <span>Filmes &amp; Séries</span>
+          <span class="opacity-70">({counts['filmes-series']})</span>
+        </button>
+
+        <button
+          type="button"
+          data-shelf-filter="livros"
+          aria-pressed="false"
+          class="shelf-filter-btn inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+        >
+          <span>Livros</span>
+          <span class="opacity-70">({counts.livros})</span>
+        </button>
+
+        <button
+          type="button"
+          data-shelf-filter="mangas-hqs"
+          aria-pressed="false"
+          class="shelf-filter-btn inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+        >
+          <span>Mangás &amp; Quadrinhos</span>
+          <span class="opacity-70">({counts['mangas-hqs']})</span>
+        </button>
+      </div>
+
+      <!-- Busca por título ou criador -->
+      <div class="relative w-full md:w-64 shrink-0">
+        <label for="shelf-search" class="sr-only">Buscar por título ou criador</label>
+        <input
+          id="shelf-search"
+          type="search"
+          placeholder="Buscar título ou criador..."
+          class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-3 pr-8 py-1.5 text-sm text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+        />
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </div>
+    </div>
+
+    <p id="shelf-result-count" class="font-mono text-xs text-[var(--text-secondary)]">
+      Exibindo {shelfCatalog.length} de {shelfCatalog.length} obras
+    </p>
+  </section>
+
+  <!-- Grid da Estante Cultural -->
+  <div id="shelf-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 items-start">
+    {shelfCatalog.map((item) => {
+      const cat = item.category as ShelfCategory;
+      const isDisc = cat === 'discos';
+      const aspectClass = isDisc ? 'aspect-square' : 'aspect-[2/3]';
+      const hasLink = Boolean(item.link && item.link.trim() !== '');
+      const searchIndex = `${item.title} ${item.creator} ${item.tag} ${item.year}`.toLowerCase();
+
+      return (
+        <article
+          data-shelf-item
+          data-category={cat}
+          data-search={searchIndex}
+          class="group surface-card rounded-lg p-3 flex flex-col transition-colors hover:border-[var(--accent-light)]"
+        >
+          <!-- Capa com proporção automática (1:1 para discos, 2:3 para filmes/séries/livros/mangás) -->
+          <div class:list={['relative rounded-lg border border-zinc-200 overflow-hidden bg-zinc-900', aspectClass]}>
+            <!-- Fallback gráfico minimalista (#18181B + #EC4899) -->
+            <div class="absolute inset-0 bg-[#18181B] p-4 flex flex-col justify-between select-none">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#EC4899]">
+                  {categoryMeta[cat].short}
+                </span>
+                <span class="font-mono text-[10px] text-zinc-500">
+                  {item.year}
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <span class="block h-0.5 w-8 bg-[#EC4899]" aria-hidden="true" />
+                <p class="font-mono text-xs font-bold text-[#FAFAFA] leading-snug">
+                  {item.title}
+                </p>
+                <p class="font-mono text-[10px] text-zinc-400 leading-tight">
+                  {item.creator}
+                </p>
+              </div>
+            </div>
+
+            {item.cover && (
+              <img
+                src={item.cover}
+                alt={`Capa de ${item.title} — ${item.creator}`}
+                loading="lazy"
+                onerror="this.classList.add('hidden')"
+                class="relative z-10 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            )}
+          </div>
+
+          <!-- Metadados & Micro-nota -->
+          <div class="mt-3 space-y-1.5">
+            <span class="badge-accent inline-block rounded px-2 py-0.5 text-[10px] font-medium">
+              {item.year} · {item.tag}
+            </span>
+
+            <h2 class="font-display text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
+              {hasLink ? (
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="hover:text-[var(--accent-light)] transition-colors"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </h2>
+
+            <p class="text-xs font-medium text-[var(--text-secondary)]">
+              {item.creator}
+            </p>
+
+            <p class="pt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+              {item.note}
+            </p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Estado Vazio -->
+  <div id="shelf-empty" class="hidden surface-card rounded-lg p-8 text-center space-y-3">
+    <p class="font-display text-base font-bold text-[var(--text-primary)]">
+      Nenhuma obra encontrada para esse filtro.
+    </p>
+    <p class="text-sm text-[var(--text-secondary)]">
+      Tente outro termo de busca ou volte para a visualização completa da estante.
+    </p>
+    <button
+      id="shelf-reset-btn"
+      type="button"
+      class="inline-flex items-center rounded-md bg-[#18181B] px-3.5 py-1.5 font-mono text-xs font-medium text-[#FAFAFA] hover:bg-zinc-800 cursor-pointer transition-colors"
+    >
+      Limpar filtros
+    </button>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const filterButtons = Array.from(document.querySelectorAll('[data-shelf-filter]'));
+      const searchInput = document.getElementById('shelf-search');
+      const items = Array.from(document.querySelectorAll('[data-shelf-item]'));
+      const countEl = document.getElementById('shelf-result-count');
+      const emptyEl = document.getElementById('shelf-empty');
+      const resetBtn = document.getElementById('shelf-reset-btn');
+      const total = items.length;
+
+      let activeCategory = 'all';
+
+      function normalizeText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function applyFilters() {
+        const query = normalizeText(searchInput ? searchInput.value : '');
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const itemCategory = item.getAttribute('data-category');
+          const haystack = normalizeText(item.getAttribute('data-search'));
+
+          const matchesCategory = activeCategory === 'all' || itemCategory === activeCategory;
+          const matchesQuery = query === '' || haystack.includes(query);
+          const visible = matchesCategory && matchesQuery;
+
+          item.classList.toggle('hidden', !visible);
+          if (visible) visibleCount += 1;
+        });
+
+        filterButtons.forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-shelf-filter') === activeCategory;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-pressed', String(isCurrent));
+        });
+
+        if (countEl) {
+          countEl.textContent = `Exibindo ${visibleCount} de ${total} ${total === 1 ? 'obra' : 'obras'}`;
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visibleCount > 0);
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-shelf-filter') || 'all';
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+
+      resetBtn?.addEventListener('click', () => {
+        activeCategory = 'all';
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.value = '';
+        }
+        applyFilters();
+      });
+    })();
+  </script>
+</HubLayout>
+
+<style>
+  .shelf-filter-btn {
+    background-color: var(--bg-surface);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .shelf-filter-btn:hover {
+    color: var(--text-primary);
+    border-color: #A1A1AA;
+  }
+
+  .shelf-filter-btn.is-active {
+    background-color: #18181B;
+    border-color: #18181B;
+    color: #FAFAFA;
+  }
+</style>

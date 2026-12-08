@@ -1,0 +1,308 @@
+{
+  "profiles": {
+    "default": {
+      "label": "Dados, BI & Engenharia",
+      "headline": "Supervisor de Business Intelligence & Engenheiro de Dados",
+      "summary": "Profissional com sólida experiência em arquitetura de dados, pipelines ETL em Python/SQL, modelagem analítica e automação de relatórios executivos. Foco em transformar dados operacionais em decisões estratégicas e construir ferramentas internas de alta performance."
+    },
+    "gamedev": {
+      "label": "Game Design, Narrativa & Desenvolvimento",
+      "headline": "Game Designer, Roteirista & Desenvolvedor Indie",
+      "summary": "Desenvolvedor independente e roteirista com foco em sistemas interativos, prototipagem em Unreal Engine e RPG Maker, e design narrativo estruturado. Experiência combinando lógica de sistemas, bots interativos e storytelling ambiental."
+    },
+    "hibrido": {
+      "label": "Perfil Completo (Dados + Tech Criativa)",
+      "headline": "Business Intelligence, Engenharia de Dados & Sistemas Interativos",
+      "summary": "Atuação multidisciplinar unindo engenharia de dados corporativa (Python, SQL, BI) ao desenvolvimento de sistemas interativos, automações e prototipagem de jogos."
+    }
+  },
+  "contact": {
+    "name": "Rafael Margiotto de Aguiar",
+    "location": "São Paulo, SP — Brasil",
+    "website": "https://aguiarr.com",
+    "email": "contato@aguiarr.com",
+    "github": "https://github.com/aguiarr",
+    "linkedin": "https://linkedin.com/in/aguiarr"
+  },
+  "badges": [
+    {
+      "id": "badge_samsung",
+      "company": "Samsung",
+      "division": "SEDACS Planning BI",
+      "role": "Supervisor de Business Intelligence",
+      "period": "2021 — Atual",
+      "status": "active",
+      "summary": "Liderança técnica em Planning BI: pipelines analíticos em Python/SQL, simuladores de orçamento e indicadores executivos para auditorias.",
+      "code": "ID-SEC-BI"
+    },
+    {
+      "id": "badge_gigroup",
+      "company": "Gi Group",
+      "division": "Alocação Corporativa",
+      "role": "Especialista / Supervisor BI",
+      "period": "2021 — Atual",
+      "status": "active",
+      "summary": "Atuação contínua em alocação corporativa de alta criticidade, conduzindo entregas de Business Intelligence e automação de rotinas gerenciais.",
+      "code": "ID-GIG-OPS"
+    },
+    {
+      "id": "badge_ibm",
+      "company": "IBM",
+      "division": "Operações & Tecnologia",
+      "role": "Operações & Tecnologia",
+      "period": "Trajetória Anterior",
+      "status": "foundation",
+      "summary": "Experiência formativa em ambiente multinacional que consolidou rigor operacional, governança de processos e disciplina técnica orientada a SLAs.",
+      "code": "BASE-IBM"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp_samsung",
+      "role": "Supervisor de Business Intelligence — SEDACS Planning BI",
+      "company": "Gi Group (alocado na Samsung Electronics)",
+      "period": "2021 — Atual (5 anos)",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "highlights": [
+        "Liderança técnica na estruturação de pipelines de dados, indicadores de planejamento e entregas analíticas para auditorias corporativas.",
+        "Desenvolvimento de automações em Python e consultas complexas em SQL para consolidação de bases operacionais e financeiras.",
+        "Criação de simuladores de orçamento, regras de aprovação e dashboards executivos voltados à eficiência operacional."
+      ]
+    },
+    {
+      "id": "exp_ibm",
+      "role": "Analista de Operações & Tecnologia",
+      "company": "IBM",
+      "period": "Trajetória Anterior",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "highlights": [
+        "Atuação em rotinas corporativas de operações e tecnologia em ambiente multinacional de alta criticidade.",
+        "Controle de indicadores operacionais, padronização de processos e interface técnica com equipes multidisciplinares.",
+        "Base sólida em governança, documentação técnica, auditoria de procedimentos e cultura orientada a SLAs."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_marmita",
+      "name": "Marmita Express (Jogo Indie 2D/2.5D)",
+      "role": "Game Design, Narrativa & Prototipagem",
+      "period": "2026",
+      "image": "/images/projects/marmita-express.webp",
+      "tags": [
+        "gamedev",
+        "hibrido"
+      ],
+      "description": "Jogo narrativo e de ação ambientado no metrô de São Paulo. Desenvolvimento do GDD, pitch deck conceitual, narrativa interativa e protótipo jogável em navegador.",
+      "stack": [
+        "Unreal Engine",
+        "HTML5/Canvas",
+        "Game Narrative",
+        "Level Design"
+      ]
+    },
+    {
+      "id": "proj_trunfinho",
+      "name": "Trunfinho Bot (Card Game Procedural)",
+      "role": "Criador & Desenvolvedor Backend",
+      "period": "2026",
+      "image": "/images/projects/trunfinho.webp",
+      "tags": [
+        "gamedev",
+        "dados",
+        "hibrido"
+      ],
+      "description": "Bot de batalha de cartas no Telegram inspirado em Super Trunfo, com catálogo de mais de 400 cartas em pixel art geradas proceduralmente, 6 níveis de raridade e chefes sazonais.",
+      "stack": [
+        "Python",
+        "SQLite/PostgreSQL",
+        "Linux Server",
+        "Procedural Generation"
+      ]
+    },
+    {
+      "id": "proj_crm_etl",
+      "name": "Pipelines ETL & Dashboards Analíticos (Playfix / Catálogos)",
+      "role": "Engenheiro de Dados & Analytics",
+      "period": "2026",
+      "image": "/images/projects/crm-etl.webp",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "description": "Construção de pipelines ETL em Python para extração e tratamento de dados não estruturados e históricos de ERP (+10 anos), servindo dashboards interativos de segmentação CRM.",
+      "stack": [
+        "Python",
+        "Pandas",
+        "PostgreSQL",
+        "Streamlit",
+        "SQL"
+      ]
+    },
+    {
+      "id": "proj_elo",
+      "name": "Power Ranking Elo — Campeonato Brasileiro",
+      "role": "Desenvolvedor Full-Stack",
+      "period": "2026",
+      "image": "/images/projects/power-ranking-elo.webp",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "description": "Motor estatístico de cálculo de rating Elo integrado a APIs esportivas com persistência em banco relacional e publicação automatizada.",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "REST APIs",
+        "Git"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu_fatec",
+      "course": "Tecnologia em Gestão Empresarial (Conclusão em Dez/2026)",
+      "institution": "FATEC Tatuapé — Victor Civita",
+      "period": "Concluindo em 2026",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido",
+        "gamedev"
+      ]
+    },
+    {
+      "id": "edu_hub_games",
+      "course": "Formação em Desenvolvimento de Jogos com Unreal Engine",
+      "institution": "HUB Sampa Games",
+      "period": "2026",
+      "tags": [
+        "gamedev",
+        "hibrido"
+      ]
+    },
+    {
+      "id": "edu_cultsp",
+      "course": "Narrativa e Roteiro para Games & Transmídia",
+      "institution": "CULTSP PRO (Complexo Cultural Oswald de Andrade)",
+      "period": "2026",
+      "tags": [
+        "gamedev",
+        "hibrido"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert_toeic",
+      "title": "TOEIC Listening & Reading Test — 980 / 990 pts",
+      "issuer": "ETS (via Centro Paula Souza)",
+      "date": "Dez/2024",
+      "details": "Listening: 495 (nota máxima) · Reading: 485",
+      "tags": [
+        "default",
+        "dados",
+        "gamedev",
+        "hibrido"
+      ]
+    },
+    {
+      "id": "cert_blackbelt",
+      "title": "Formação Black Belt Six Sigma",
+      "issuer": "RL&Associados",
+      "date": "Fev/2026",
+      "details": "Lean Six Sigma, Metodologia DMAIC e otimização estatística de processos",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ]
+    },
+    {
+      "id": "cert_greenbelt",
+      "title": "Formação Green Belt Six Sigma",
+      "issuer": "RL&Associados",
+      "date": "Fev/2026",
+      "details": "Lean Six Sigma e Metodologia DMAIC",
+      "tags": [
+        "dados",
+        "hibrido"
+      ]
+    },
+    {
+      "id": "cert_fm2s",
+      "title": "Fundamentos em Gestão, Processos & Análise de Dados",
+      "issuer": "FM2S Educação e Consultoria",
+      "date": "2025",
+      "details": "Formação complementar em melhoria contínua e indicadores",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill_dados",
+      "category": "Engenharia de Dados & BI",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "items": [
+        "Python (ETL, Pandas)",
+        "SQL & PostgreSQL",
+        "Modelagem Dimensional",
+        "Streamlit",
+        "Excel Avançado / VBA",
+        "CRM Analytics",
+        "Lean Six Sigma (Black Belt — DMAIC)",
+        "Inglês Fluente / Avançado (TOEIC 980)"
+      ]
+    },
+    {
+      "id": "skill_infra",
+      "category": "Infraestrutura, Automação & IA",
+      "tags": [
+        "default",
+        "dados",
+        "hibrido"
+      ],
+      "items": [
+        "Linux Server & Docker",
+        "Automação de Bots & Scrapers",
+        "RAG & Agentes de IA",
+        "Git & GitHub",
+        "APIs REST"
+      ]
+    },
+    {
+      "id": "skill_gamedev",
+      "category": "Game Dev & Design Narrativo",
+      "tags": [
+        "gamedev",
+        "hibrido"
+      ],
+      "items": [
+        "Unreal Engine 5 (Blueprints)",
+        "RPG Maker (MV / VX Ace)",
+        "Roteiro Interativo & GDD",
+        "Estruturas Narrativas (Propp / Jornada)",
+        "Sistemas de Combate & Balanceamento",
+        "Inglês Fluente / Avançado (TOEIC 980)"
+      ]
+    }
+  ]
+}

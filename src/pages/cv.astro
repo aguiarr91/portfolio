@@ -1,0 +1,1268 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { PILLAR_SUBNAV } from '../utils/pillars';
+import cv from '../data/cv.json';
+
+const defaultProfile = cv.profiles.default;
+
+const allItemDefinitions = [
+  ...cv.experience.map((item) => ({ id: item.id, group: 'experience', tags: item.tags })),
+  ...cv.projects.map((item) => ({ id: item.id, group: 'projects', tags: item.tags })),
+  ...cv.education.map((item) => ({ id: item.id, group: 'education', tags: item.tags })),
+  ...cv.certifications.map((item) => ({ id: item.id, group: 'certifications', tags: item.tags })),
+  ...cv.skills.map((item) => ({ id: item.id, group: 'skills', tags: item.tags }))
+];
+
+const clientPayload = {
+  profiles: cv.profiles,
+  items: allItemDefinitions,
+  baseUrl: 'https://aguiarr.com/cv/',
+  shortBaseUrl: 'https://2qns.com/cv/'
+};
+
+const isDefault = (tags: string[]) => tags.includes('default');
+
+const defaultCounts = {
+  experience: cv.experience.filter((item) => isDefault(item.tags)).length,
+  projects: cv.projects.filter((item) => isDefault(item.tags)).length,
+  education: cv.education.filter((item) => isDefault(item.tags)).length,
+  certifications: cv.certifications.filter((item) => isDefault(item.tags)).length,
+  skills: cv.skills.filter((item) => isDefault(item.tags)).length
+};
+---
+
+<HubLayout
+  title="Currículo"
+  description={`Currículo de ${cv.contact.name} — ${defaultProfile.headline}. Experiência, projetos, formação acadêmica e competências.`}
+  theme="profissional"
+  subNav={PILLAR_SUBNAV.profissional}
+>
+  <!-- Topo Escuro em Tela (oculto na impressão) -->
+  <div slot="hero" class="w-full">
+    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl">
+        <img
+          src="/images/avatar-pro.jpg"
+          alt={`Retrato profissional de ${cv.contact.name}`}
+          width="128"
+          height="128"
+          class="w-28 h-28 md:w-32 md:h-32 aspect-square rounded-2xl object-cover object-[50%_12%] border-2 border-amber-500/40 shrink-0 print:w-16 print:h-16 print:border-zinc-300"
+        />
+
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+            <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+            <span id="cv-profile-badge">{defaultProfile.label}</span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#FAFAFA] leading-tight">
+            {cv.contact.name}
+          </h1>
+
+          <p class="text-sm sm:text-base text-zinc-300 max-w-2xl">
+            <span id="cv-hero-headline">{defaultProfile.headline}</span>
+            <span class="text-zinc-500"> · </span>
+            <span class="text-zinc-400">{cv.contact.location}</span>
+          </p>
+
+          <div class="pt-1">
+            <SocialLinks />
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações discretas no canto superior direito -->
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          id="toggle-builder-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="cv-builder-panel"
+          class="inline-flex items-center gap-2 rounded-md border border-zinc-700 bg-zinc-900/70 px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-200 cursor-pointer hover:border-zinc-500 hover:bg-zinc-800 hover:text-[#FAFAFA] transition-colors"
+        >
+          <span id="toggle-builder-label">Personalizar recorte</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs sm:text-sm font-semibold text-[#18181B] cursor-pointer transition-opacity hover:opacity-90"
+          style="background-color: var(--accent-dark);"
+        >
+          <span>Exportar PDF</span>
+          <span class="font-mono text-xs opacity-80" aria-hidden="true">⌘P</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel Interativo: Modo Construtor (oculto por padrão e sempre oculto no @media print) -->
+  <section
+    id="cv-builder-panel"
+    aria-label="Construtor de recorte do currículo"
+    class="no-print hidden mb-8 surface-card rounded-lg overflow-hidden border-t-2"
+    style="border-top-color: var(--accent-light);"
+  >
+    <div class="p-5 sm:p-6 space-y-6">
+      <!-- Cabeçalho do Construtor -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-[var(--border-subtle)] pb-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium">
+              modo construtor
+            </span>
+            <span id="builder-selection-count" class="font-mono text-xs text-[var(--text-secondary)]">
+              {defaultCounts.experience + defaultCounts.projects + defaultCounts.education + defaultCounts.certifications + defaultCounts.skills} de {allItemDefinitions.length} itens selecionados
+            </span>
+          </div>
+          <h2 class="font-display text-lg font-bold text-[var(--text-primary)]">
+            Monte um recorte sob medida e compartilhe via URL
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
+            Escolha um perfil base e marque ou desmarque qualquer bloco abaixo. O link gerado abre apenas o recorte selecionado, sem exibir este painel.
+          </p>
+        </div>
+
+        <button
+          id="close-builder-btn"
+          type="button"
+          class="self-start rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-zinc-400 cursor-pointer transition-colors"
+        >
+          fechar ✕
+        </button>
+      </div>
+
+      <!-- Botões de Preset Rápido -->
+      <div class="space-y-2.5">
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+          1. Preset rápido (define cabeçalho + seleção inicial)
+        </p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Presets de perfil do currículo">
+          <button
+            type="button"
+            data-preset="default"
+            class="preset-btn inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true" />
+            <span>Dados &amp; BI (Padrão)</span>
+          </button>
+
+          <button
+            type="button"
+            data-preset="gamedev"
+            class="preset-btn inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#DB2777]" aria-hidden="true" />
+            <span>Game Dev &amp; Narrativa</span>
+          </button>
+
+          <button
+            type="button"
+            data-preset="hibrido"
+            class="preset-btn inline-flex items-center gap-2 rounded-md border px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+            <span>Completo (Híbrido)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Checkboxes Individuais Agrupados -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            2. Itens visíveis no currículo
+          </p>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <button
+              id="builder-select-all"
+              type="button"
+              class="hover:underline underline-offset-4 cursor-pointer"
+              style="color: var(--accent-light);"
+            >
+              marcar todos
+            </button>
+            <span class="text-zinc-300" aria-hidden="true">|</span>
+            <button
+              id="builder-clear-all"
+              type="button"
+              class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline underline-offset-4 cursor-pointer"
+            >
+              limpar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <!-- Grupo: Experiência -->
+          <fieldset class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+            <legend class="px-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Experiência
+            </legend>
+            {cv.experience.map((item) => (
+              <label class="flex items-start gap-2.5 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  value={item.id}
+                  data-builder-checkbox
+                  checked={isDefault(item.tags)}
+                  class="mt-1 h-4 w-4 rounded border-zinc-300 accent-[#D97706] cursor-pointer shrink-0"
+                />
+                <span class="text-xs sm:text-sm leading-snug">
+                  <span class="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+                    {item.company}
+                  </span>
+                  <span class="block text-xs text-[var(--text-secondary)]">{item.role}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <!-- Grupo: Projetos -->
+          <fieldset class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+            <legend class="px-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Projetos
+            </legend>
+            {cv.projects.map((item) => (
+              <label class="flex items-start gap-2.5 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  value={item.id}
+                  data-builder-checkbox
+                  checked={isDefault(item.tags)}
+                  class="mt-1 h-4 w-4 rounded border-zinc-300 accent-[#D97706] cursor-pointer shrink-0"
+                />
+                <span class="text-xs sm:text-sm leading-snug">
+                  <span class="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+                    {item.name}
+                  </span>
+                  <span class="block text-xs text-[var(--text-secondary)]">{item.role}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <!-- Grupo: Formação -->
+          <fieldset class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+            <legend class="px-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Formação
+            </legend>
+            {cv.education.map((item) => (
+              <label class="flex items-start gap-2.5 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  value={item.id}
+                  data-builder-checkbox
+                  checked={isDefault(item.tags)}
+                  class="mt-1 h-4 w-4 rounded border-zinc-300 accent-[#D97706] cursor-pointer shrink-0"
+                />
+                <span class="text-xs sm:text-sm leading-snug">
+                  <span class="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+                    {item.course}
+                  </span>
+                  <span class="block text-xs text-[var(--text-secondary)]">{item.institution}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <!-- Grupo: Competências -->
+          <fieldset class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+            <legend class="px-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Competências
+            </legend>
+            {cv.skills.map((item) => (
+              <label class="flex items-start gap-2.5 cursor-pointer group">
+                <input
+                  type="checkbox"
+                  value={item.id}
+                  data-builder-checkbox
+                  checked={isDefault(item.tags)}
+                  class="mt-1 h-4 w-4 rounded border-zinc-300 accent-[#D97706] cursor-pointer shrink-0"
+                />
+                <span class="text-xs sm:text-sm leading-snug">
+                  <span class="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+                    {item.category}
+                  </span>
+                  <span class="block text-xs text-[var(--text-secondary)]">
+                    {item.items.slice(0, 3).join(', ')}{item.items.length > 3 ? '…' : ''}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <!-- Grupo: Certificações & Idiomas -->
+          <fieldset class="md:col-span-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 space-y-2.5">
+            <legend class="px-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+              Certificações &amp; Idiomas
+            </legend>
+            <div class="grid gap-2.5 sm:grid-cols-2">
+              {cv.certifications.map((item) => (
+                <label class="flex items-start gap-2.5 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    value={item.id}
+                    data-builder-checkbox
+                    checked={isDefault(item.tags)}
+                    class="mt-1 h-4 w-4 rounded border-zinc-300 accent-[#D97706] cursor-pointer shrink-0"
+                  />
+                  <span class="text-xs sm:text-sm leading-snug">
+                    <span class="font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+                      {item.title}
+                    </span>
+                    <span class="block text-xs text-[var(--text-secondary)]">{item.issuer} · {item.date}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- Link Curto via API PHP/MySQL + Fallback Query String -->
+      <div class="space-y-4 pt-3 border-t border-[var(--border-subtle)]">
+        <div class="space-y-2">
+          <p class="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            3. Link curto via banco (opcional)
+          </p>
+          <div class="grid gap-2.5 sm:grid-cols-12">
+            <div class="sm:col-span-5">
+              <label for="short-slug-input" class="block text-xs text-[var(--text-secondary)] mb-1">
+                Apelido do Link Curto
+              </label>
+              <input
+                id="short-slug-input"
+                type="text"
+                maxlength="64"
+                placeholder="ex: estudio-sp"
+                class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+              />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="short-note-input" class="block text-xs text-[var(--text-secondary)] mb-1">
+                Nota interna (opcional)
+              </label>
+              <input
+                id="short-note-input"
+                type="text"
+                maxlength="255"
+                placeholder="ex: Vaga BI / Estúdio SP"
+                class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+              />
+            </div>
+            <div class="sm:col-span-3 flex items-end">
+              <button
+                id="save-short-link-btn"
+                type="button"
+                class="w-full inline-flex items-center justify-center rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#18181B] cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-50"
+                style="background-color: var(--accent-dark);"
+              >
+                <span id="save-short-link-label">Salvar Link Curto</span>
+              </button>
+            </div>
+          </div>
+          <p id="short-link-status" class="hidden font-mono text-xs" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Campo de Link Gerado + Botão Copiar -->
+        <div class="space-y-2">
+          <label for="share-url-input" class="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            4. Link compartilhável (sem builder=1)
+          </label>
+          <div class="flex flex-col gap-2 sm:flex-row">
+            <input
+              id="share-url-input"
+              type="text"
+              readonly
+              value="https://aguiarr.com/cv/"
+              class="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-light)]"
+            />
+            <button
+              id="copy-share-url-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-md bg-[#18181B] px-4 py-2 text-xs sm:text-sm font-semibold text-[#FAFAFA] hover:bg-zinc-800 cursor-pointer transition-colors shrink-0"
+            >
+              <span id="copy-share-url-label">Copiar Link Compartilhável</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aviso sutil para carregamento/fallback de link curto (?s=slug) -->
+  <div
+    id="cv-remote-notice"
+    class="no-print hidden mb-6 surface-card rounded-md px-4 py-2.5 font-mono text-xs text-[var(--text-secondary)]"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Cabeçalho Otimizado para Impressão / PDF -->
+  <header class="print-only hidden mb-6 pb-4 border-b-2 border-[#18181B]">
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="/images/avatar-pro.jpg"
+          alt={`Retrato profissional de ${cv.contact.name}`}
+          class="w-16 h-16 rounded-lg object-cover object-top border border-zinc-300 shrink-0 print:w-16 print:h-16 print:border-zinc-300"
+        />
+        <div>
+          <h1 class="font-display text-2xl font-bold text-[#18181B]">{cv.contact.name}</h1>
+          <p class="text-sm font-medium text-[#52525B]">
+            <span id="cv-print-headline">{defaultProfile.headline}</span> · {cv.contact.location}
+          </p>
+        </div>
+      </div>
+      <div class="text-right font-mono text-[9pt] text-[#52525B] leading-snug shrink-0">
+        <div>{cv.contact.email}</div>
+        <div>{cv.contact.website.replace('https://', '')} · {cv.contact.github.replace('https://', '')}</div>
+        <div>{cv.contact.linkedin.replace('https://', '')}</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="cv-document space-y-10 print:space-y-6">
+    <!-- Resumo Dinâmico do Perfil -->
+    <section aria-labelledby="cv-resumo" class="surface-card rounded-lg p-6 print:p-0 print:border-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="cv-resumo" class="cv-section-title">Resumo Profissional</h2>
+        <span id="cv-summary-profile-tag" class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium no-print">
+          {defaultProfile.label}
+        </span>
+      </div>
+      <p id="cv-summary-text" class="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed print:text-[#18181B]">
+        {defaultProfile.summary}
+      </p>
+    </section>
+
+    <!-- Marcos Corporativos -->
+    <section aria-labelledby="cv-marcos" class="space-y-4 print:space-y-2.5 print-break-avoid">
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-marcos" class="cv-section-title">Marcos Corporativos</h2>
+        <span class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {cv.badges.length} instituições
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 print:grid-cols-3 print:gap-2.5">
+        {cv.badges.map((badge) => {
+          const isCurrent = badge.status === 'active';
+          return (
+            <article
+              data-badge-id={badge.id}
+              class:list={[
+                'print-break-avoid rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] p-5 flex flex-col justify-between print:p-3',
+                isCurrent ? 'border-t-[#D97706]' : 'border-t-[#18181B]'
+              ]}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 print:mb-2">
+                  {isCurrent ? (
+                    <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#FEF3C7] text-[#D97706]">
+                      ATUAL
+                    </span>
+                  ) : (
+                    <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-zinc-100 text-zinc-700">
+                      BASE · TRAJETÓRIA ANTERIOR
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="font-display text-lg font-bold tracking-tight text-[#18181B] leading-tight print:text-sm">
+                  {badge.company}
+                </h3>
+
+                <p
+                  class:list={[
+                    'mt-1 font-mono text-[11px] font-medium leading-snug',
+                    isCurrent ? 'text-[#D97706]' : 'text-zinc-600'
+                  ]}
+                >
+                  {badge.division}
+                </p>
+
+                <p class="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed print:text-[#18181B]">
+                  {badge.summary}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[#E4E4E7] flex items-center justify-between gap-2 font-mono text-[11px] print:mt-2.5 print:pt-2">
+                <span class="text-[var(--text-secondary)]">{badge.period}</span>
+                <span class="font-semibold text-[#18181B]">{badge.code}</span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Estado vazio caso o usuário desmarque tudo -->
+    <div id="cv-empty-state" class="no-print hidden surface-card rounded-lg p-8 text-center space-y-2">
+      <p class="font-display text-base font-bold text-[var(--text-primary)]">
+        Nenhum item selecionado neste recorte.
+      </p>
+      <p class="text-sm text-[var(--text-secondary)]">
+        Marque ao menos um item no construtor acima ou escolha um preset rápido.
+      </p>
+    </div>
+
+    <!-- Experiência -->
+    <section
+      data-cv-section="experience"
+      aria-labelledby="cv-experiencia"
+      class:list={['space-y-4 print:space-y-3', { hidden: defaultCounts.experience === 0 }]}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-experiencia" class="cv-section-title">Experiência Profissional</h2>
+        <span data-section-count="experience" class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {defaultCounts.experience} {defaultCounts.experience === 1 ? 'item' : 'itens'}
+        </span>
+      </div>
+
+      <div class="space-y-4 print:space-y-3">
+        {cv.experience.map((item) => (
+          <article
+            data-cv-item={item.id}
+            data-cv-group="experience"
+            class:list={[
+              'surface-card print-break-avoid rounded-lg p-5 sm:p-6 print:p-3.5 print:rounded',
+              { hidden: !isDefault(item.tags) }
+            ]}
+          >
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <h3 class="font-display text-lg font-bold text-[var(--text-primary)] print:text-base">
+                  {item.role}
+                </h3>
+                <p class="text-sm font-medium" style="color: var(--accent-light);">
+                  {item.company}
+                </p>
+              </div>
+              <span class="font-mono text-xs font-medium text-[var(--text-secondary)] shrink-0">
+                {item.period}
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-1.5 text-sm text-[var(--text-primary)] list-disc pl-5 marker:text-[var(--accent-light)] print:mt-2 print:space-y-1">
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section
+      data-cv-section="projects"
+      aria-labelledby="cv-projetos"
+      class:list={['space-y-4 print:space-y-3', { hidden: defaultCounts.projects === 0 }]}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-projetos" class="cv-section-title">Projetos Selecionados</h2>
+        <span data-section-count="projects" class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {defaultCounts.projects} {defaultCounts.projects === 1 ? 'item' : 'itens'}
+        </span>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 print:grid-cols-2 print:gap-3">
+        {cv.projects.map((project) => (
+          <article
+            data-cv-item={project.id}
+            data-cv-group="projects"
+            class:list={[
+              'group surface-card print-break-avoid rounded-lg overflow-hidden flex flex-col justify-between print:rounded',
+              { hidden: !isDefault(project.tags) }
+            ]}
+          >
+            <div>
+              {/* Banner / thumbnail opcional do projeto (oculto no @media print) */}
+              {project.image && (
+                <div class="no-print relative aspect-[16/7] w-full overflow-hidden bg-[#18181B] border-b border-[var(--border-subtle)]">
+                  <!-- Fallback gráfico limpo (#18181B + #F59E0B) -->
+                  <div class="absolute inset-0 p-4 flex flex-col justify-between select-none">
+                    <svg
+                      class="absolute inset-0 h-full w-full opacity-20"
+                      viewBox="0 0 320 140"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path d="M0 35H320M0 70H320M0 105H320M80 0V140M160 0V140M240 0V140" stroke="#F59E0B" stroke-width="0.6" />
+                      <circle cx="272" cy="36" r="24" stroke="#F59E0B" stroke-width="1" />
+                    </svg>
+                    <div class="relative flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
+                        <span>{project.id}</span>
+                      </span>
+                      <span class="font-mono text-[10px] text-zinc-500">{project.period}</span>
+                    </div>
+                    <div class="relative flex items-end justify-between gap-2">
+                      <p class="font-mono text-xs font-semibold text-[#FAFAFA] truncate">
+                        {project.role}
+                      </p>
+                      <span class="h-0.5 w-8 bg-[#F59E0B] shrink-0" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  <img
+                    src={project.image}
+                    alt={`Banner do projeto ${project.name}`}
+                    loading="lazy"
+                    onerror="this.classList.add('hidden')"
+                    class="relative z-10 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              )}
+
+              <div class="p-5 pb-0 print:p-3.5 print:pb-0">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
+                    {project.name}
+                  </h3>
+                  <span class="font-mono text-xs text-[var(--text-secondary)] shrink-0">
+                    {project.period}
+                  </span>
+                </div>
+                <p class="mt-0.5 font-mono text-[11px]" style="color: var(--accent-light);">
+                  {project.role}
+                </p>
+                <p class="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed print:text-[#18181B]">
+                  {project.description}
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 pt-4 print:p-3.5 print:pt-2.5">
+              <div class="pt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5 print:pt-2">
+                {project.stack.map((tech) => (
+                  <span class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium print:border print:border-[#E4E4E7]">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Formação -->
+    <section
+      data-cv-section="education"
+      aria-labelledby="cv-formacao"
+      class:list={['space-y-4 print:space-y-3', { hidden: defaultCounts.education === 0 }]}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-formacao" class="cv-section-title">Formação &amp; Cursos</h2>
+        <span data-section-count="education" class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {defaultCounts.education} {defaultCounts.education === 1 ? 'item' : 'itens'}
+        </span>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 print:grid-cols-2 print:gap-3">
+        {cv.education.map((edu) => (
+          <article
+            data-cv-item={edu.id}
+            data-cv-group="education"
+            class:list={[
+              'surface-card print-break-avoid rounded-lg p-5 print:p-3.5 print:rounded',
+              { hidden: !isDefault(edu.tags) }
+            ]}
+          >
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
+                {edu.course}
+              </h3>
+              <span class="font-mono text-xs text-[var(--text-secondary)] shrink-0">
+                {edu.period}
+              </span>
+            </div>
+            <p class="mt-1 text-sm font-medium" style="color: var(--accent-light);">
+              {edu.institution}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Certificações & Idiomas -->
+    <section
+      data-cv-section="certifications"
+      aria-labelledby="cv-certificacoes"
+      class:list={['space-y-4 print:space-y-3', { hidden: defaultCounts.certifications === 0 }]}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-certificacoes" class="cv-section-title">Certificações &amp; Idiomas</h2>
+        <span data-section-count="certifications" class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {defaultCounts.certifications} {defaultCounts.certifications === 1 ? 'item' : 'itens'}
+        </span>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 print:grid-cols-2 print:gap-3">
+        {cv.certifications.map((cert) => {
+          const isToeic = cert.id === 'cert_toeic';
+          const isBlackBelt = cert.id === 'cert_blackbelt';
+          const isFeatured = isToeic || isBlackBelt;
+          return (
+            <article
+              data-cv-item={cert.id}
+              data-cv-group="certifications"
+              class:list={[
+                'surface-card print-break-avoid rounded-lg p-5 flex flex-col justify-between print:p-3.5 print:rounded',
+                isFeatured ? 'border-t-[3px] border-t-[#D97706]' : '',
+                { hidden: !isDefault(cert.tags) }
+              ]}
+            >
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  {isToeic ? (
+                    <span class="badge-accent rounded px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                      INGLÊS · 980 / 990 PTS
+                    </span>
+                  ) : isBlackBelt ? (
+                    <span class="badge-accent rounded px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                      LEAN SIX SIGMA · BLACK BELT
+                    </span>
+                  ) : (
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider rounded bg-zinc-100 text-zinc-700 px-2 py-0.5">
+                      CERTIFICAÇÃO
+                    </span>
+                  )}
+                  <span class="font-mono text-xs text-[var(--text-secondary)] shrink-0">
+                    {cert.date}
+                  </span>
+                </div>
+
+                <h3 class="font-display text-base font-bold text-[var(--text-primary)] leading-snug">
+                  {cert.title}
+                </h3>
+
+                <p class="mt-1 text-sm font-medium" style="color: var(--accent-light);">
+                  {cert.issuer}
+                </p>
+              </div>
+
+              <p
+                class:list={[
+                  'mt-3 pt-2.5 border-t border-[var(--border-subtle)] leading-relaxed print:mt-2 print:pt-2',
+                  isToeic
+                    ? 'font-mono text-xs font-medium text-[var(--text-primary)]'
+                    : 'text-xs text-[var(--text-secondary)] print:text-[#18181B]'
+                ]}
+              >
+                {cert.details}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Competências -->
+    <section
+      data-cv-section="skills"
+      aria-labelledby="cv-competencias"
+      class:list={['space-y-4 print:space-y-3 print-break-avoid', { hidden: defaultCounts.skills === 0 }]}
+    >
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <h2 id="cv-competencias" class="cv-section-title">Competências Técnicas</h2>
+        <span data-section-count="skills" class="font-mono text-xs text-[var(--text-secondary)] no-print">
+          {defaultCounts.skills} {defaultCounts.skills === 1 ? 'grupo' : 'grupos'}
+        </span>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-3">
+        {cv.skills.map((group) => (
+          <div
+            data-cv-item={group.id}
+            data-cv-group="skills"
+            class:list={[
+              'surface-card rounded-lg p-5 print:p-3.5 print:rounded',
+              { hidden: !isDefault(group.tags) }
+            ]}
+          >
+            <h3 class="font-mono text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--accent-light);">
+              {group.category}
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              {group.items.map((skill) => (
+                <span class="font-mono text-xs text-[var(--text-primary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5 print:bg-white">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <!-- Dados serializados para hidratação 100% client-side -->
+  <script id="cv-client-data" type="application/json" set:html={JSON.stringify(clientPayload)} />
+
+  <script is:inline>
+    (() => {
+      const dataEl = document.getElementById('cv-client-data');
+      if (!dataEl) return;
+
+      const payload = JSON.parse(dataEl.textContent || '{}');
+      const profiles = payload.profiles || {};
+      const itemDefs = payload.items || [];
+      const validIds = new Set(itemDefs.map((item) => item.id));
+      const itemOrder = itemDefs.map((item) => item.id);
+
+      const builderPanel = document.getElementById('cv-builder-panel');
+      const toggleBuilderBtn = document.getElementById('toggle-builder-btn');
+      const toggleBuilderLabel = document.getElementById('toggle-builder-label');
+      const closeBuilderBtn = document.getElementById('close-builder-btn');
+      const presetButtons = Array.from(document.querySelectorAll('[data-preset]'));
+      const checkboxes = Array.from(document.querySelectorAll('[data-builder-checkbox]'));
+      const selectAllBtn = document.getElementById('builder-select-all');
+      const clearAllBtn = document.getElementById('builder-clear-all');
+      const shareUrlInput = document.getElementById('share-url-input');
+      const copyShareBtn = document.getElementById('copy-share-url-btn');
+      const copyShareLabel = document.getElementById('copy-share-url-label');
+      const shortSlugInput = document.getElementById('short-slug-input');
+      const shortNoteInput = document.getElementById('short-note-input');
+      const saveShortLinkBtn = document.getElementById('save-short-link-btn');
+      const saveShortLinkLabel = document.getElementById('save-short-link-label');
+      const shortLinkStatusEl = document.getElementById('short-link-status');
+      const remoteNoticeEl = document.getElementById('cv-remote-notice');
+      const selectionCountEl = document.getElementById('builder-selection-count');
+      const emptyStateEl = document.getElementById('cv-empty-state');
+
+      const profileBadgeEl = document.getElementById('cv-profile-badge');
+      const heroHeadlineEl = document.getElementById('cv-hero-headline');
+      const printHeadlineEl = document.getElementById('cv-print-headline');
+      const summaryProfileTagEl = document.getElementById('cv-summary-profile-tag');
+      const summaryTextEl = document.getElementById('cv-summary-text');
+
+      const itemEls = Array.from(document.querySelectorAll('[data-cv-item]'));
+      const sectionEls = Array.from(document.querySelectorAll('[data-cv-section]'));
+
+      let activeProfile = 'default';
+      let selectedIds = new Set();
+      let savedShortSlug = null;
+      let isBuilderOpen = false;
+      let copyTimer = null;
+
+      function getIdsForTag(tag) {
+        return itemDefs
+          .filter((item) => Array.isArray(item.tags) && item.tags.includes(tag))
+          .map((item) => item.id);
+      }
+
+      function getOrderedSelectedIds() {
+        return itemOrder.filter((id) => selectedIds.has(id));
+      }
+
+      function normalizeSlug(raw) {
+        return String(raw || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '')
+          .slice(0, 64);
+      }
+
+      function setShortLinkStatus(message, tone = 'neutral') {
+        if (!shortLinkStatusEl) return;
+        if (!message) {
+          shortLinkStatusEl.textContent = '';
+          shortLinkStatusEl.classList.add('hidden');
+          return;
+        }
+        shortLinkStatusEl.textContent = message;
+        shortLinkStatusEl.classList.remove('hidden', 'text-[var(--text-secondary)]', 'text-[#0D9488]', 'text-[#D97706]');
+        if (tone === 'success') {
+          shortLinkStatusEl.classList.add('text-[#0D9488]');
+        } else if (tone === 'warn') {
+          shortLinkStatusEl.classList.add('text-[#D97706]');
+        } else {
+          shortLinkStatusEl.classList.add('text-[var(--text-secondary)]');
+        }
+      }
+
+      function setRemoteNotice(message) {
+        if (!remoteNoticeEl) return;
+        if (!message) {
+          remoteNoticeEl.textContent = '';
+          remoteNoticeEl.classList.add('hidden');
+          return;
+        }
+        remoteNoticeEl.textContent = message;
+        remoteNoticeEl.classList.remove('hidden');
+      }
+
+      function buildQueryShareableUrl() {
+        const isLocal =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+        const base = isLocal
+          ? `${window.location.origin}${window.location.pathname}`
+          : payload.baseUrl || 'https://aguiarr.com/cv/';
+
+        const orderedIds = getOrderedSelectedIds();
+        const defaultIds = getIdsForTag('default');
+        const isExactDefault =
+          activeProfile === 'default' &&
+          orderedIds.length === defaultIds.length &&
+          orderedIds.every((id, idx) => id === defaultIds[idx]);
+
+        if (isExactDefault) {
+          return base;
+        }
+
+        const safeProfile = encodeURIComponent(activeProfile);
+        const safeItems = orderedIds.map((id) => encodeURIComponent(id)).join(',');
+        return `${base}?p=${safeProfile}&items=${safeItems}`;
+      }
+
+      function buildShareableUrl() {
+        if (savedShortSlug) {
+          const shortBase = payload.shortBaseUrl || 'https://2qns.com/cv/';
+          return `${shortBase}?s=${encodeURIComponent(savedShortSlug)}`;
+        }
+        return buildQueryShareableUrl();
+      }
+
+      function invalidateSavedShortLink() {
+        if (savedShortSlug) {
+          savedShortSlug = null;
+          setShortLinkStatus('Recorte alterado — salve novamente para atualizar o link curto ou copie o link via query string.', 'neutral');
+        }
+      }
+
+      function setBuilderVisible(visible) {
+        isBuilderOpen = visible;
+        if (builderPanel) {
+          builderPanel.classList.toggle('hidden', !visible);
+        }
+        if (toggleBuilderBtn) {
+          toggleBuilderBtn.setAttribute('aria-expanded', String(visible));
+          toggleBuilderBtn.classList.toggle('border-[#F59E0B]', visible);
+          toggleBuilderBtn.classList.toggle('text-[#FAFAFA]', visible);
+        }
+        if (toggleBuilderLabel) {
+          toggleBuilderLabel.textContent = visible ? 'Fechar construtor' : 'Personalizar recorte';
+        }
+      }
+
+      function syncUI() {
+        const profile = profiles[activeProfile] || profiles.default;
+
+        if (profile) {
+          if (profileBadgeEl) profileBadgeEl.textContent = profile.label;
+          if (heroHeadlineEl) heroHeadlineEl.textContent = profile.headline;
+          if (printHeadlineEl) printHeadlineEl.textContent = profile.headline;
+          if (summaryProfileTagEl) summaryProfileTagEl.textContent = profile.label;
+          if (summaryTextEl) summaryTextEl.textContent = profile.summary;
+        }
+
+        const counts = { experience: 0, projects: 0, education: 0, certifications: 0, skills: 0 };
+
+        itemEls.forEach((el) => {
+          const id = el.getAttribute('data-cv-item');
+          const group = el.getAttribute('data-cv-group');
+          const visible = selectedIds.has(id);
+          el.classList.toggle('hidden', !visible);
+          if (visible && group && group in counts) {
+            counts[group] += 1;
+          }
+        });
+
+        sectionEls.forEach((sectionEl) => {
+          const group = sectionEl.getAttribute('data-cv-section');
+          const count = counts[group] || 0;
+          sectionEl.classList.toggle('hidden', count === 0);
+
+          const countBadge = sectionEl.querySelector(`[data-section-count="${group}"]`);
+          if (countBadge) {
+            const singular = group === 'skills' ? 'grupo' : 'item';
+            const plural = group === 'skills' ? 'grupos' : 'itens';
+            countBadge.textContent = `${count} ${count === 1 ? singular : plural}`;
+          }
+        });
+
+        checkboxes.forEach((cb) => {
+          cb.checked = selectedIds.has(cb.value);
+        });
+
+        presetButtons.forEach((btn) => {
+          const preset = btn.getAttribute('data-preset');
+          const isCurrent = preset === activeProfile;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-pressed', String(isCurrent));
+        });
+
+        const totalSelected = selectedIds.size;
+        if (selectionCountEl) {
+          selectionCountEl.textContent = `${totalSelected} de ${itemDefs.length} itens selecionados`;
+        }
+        if (emptyStateEl) {
+          emptyStateEl.classList.toggle('hidden', totalSelected > 0);
+        }
+
+        if (shareUrlInput) {
+          shareUrlInput.value = buildShareableUrl();
+        }
+      }
+
+      async function loadShortPreset(slug) {
+        const cleanSlug = normalizeSlug(slug);
+        if (!cleanSlug) return false;
+
+        try {
+          const response = await fetch(`/api/cv.php?s=${encodeURIComponent(cleanSlug)}`, {
+            headers: { Accept: 'application/json' }
+          });
+          if (!response.ok) return false;
+
+          const data = await response.json();
+          if (!data || !data.ok) return false;
+
+          const fetchedProfile =
+            data.profile_key && profiles[data.profile_key] ? data.profile_key : 'default';
+          const fetchedItems = Array.isArray(data.selected_items)
+            ? data.selected_items.filter((id) => validIds.has(id))
+            : getIdsForTag(fetchedProfile);
+
+          activeProfile = fetchedProfile;
+          selectedIds = new Set(fetchedItems);
+          savedShortSlug = data.slug || cleanSlug;
+
+          if (shortSlugInput) shortSlugInput.value = savedShortSlug;
+          if (shortNoteInput && typeof data.note === 'string') shortNoteInput.value = data.note;
+
+          setRemoteNotice('');
+          syncUI();
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function applyFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const shortSlugParam = params.get('s');
+        const profileParam = params.get('p');
+        const itemsParam = params.get('items');
+        const builderParam = params.get('builder');
+
+        savedShortSlug = null;
+        setRemoteNotice('');
+        setBuilderVisible(builderParam === '1');
+
+        if (shortSlugParam) {
+          const loaded = await loadShortPreset(shortSlugParam);
+          if (loaded) {
+            return;
+          }
+          setRemoteNotice(`Recorte curto "${shortSlugParam}" não encontrado ou API indisponível. Exibindo versão padrão.`);
+        }
+
+        activeProfile = profileParam && profiles[profileParam] ? profileParam : 'default';
+
+        if (params.has('items')) {
+          const parsed = (itemsParam || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter((id) => validIds.has(id));
+          selectedIds = new Set(parsed);
+        } else {
+          selectedIds = new Set(getIdsForTag(activeProfile));
+        }
+
+        syncUI();
+      }
+
+      toggleBuilderBtn?.addEventListener('click', () => {
+        setBuilderVisible(!isBuilderOpen);
+      });
+
+      closeBuilderBtn?.addEventListener('click', () => {
+        setBuilderVisible(false);
+      });
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-preset');
+          if (!preset || !profiles[preset]) return;
+          activeProfile = preset;
+          selectedIds = new Set(getIdsForTag(preset));
+          invalidateSavedShortLink();
+          syncUI();
+        });
+      });
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            selectedIds.add(cb.value);
+          } else {
+            selectedIds.delete(cb.value);
+          }
+          invalidateSavedShortLink();
+          syncUI();
+        });
+      });
+
+      selectAllBtn?.addEventListener('click', () => {
+        selectedIds = new Set(itemOrder);
+        invalidateSavedShortLink();
+        syncUI();
+      });
+
+      clearAllBtn?.addEventListener('click', () => {
+        selectedIds = new Set();
+        invalidateSavedShortLink();
+        syncUI();
+      });
+
+      shortSlugInput?.addEventListener('input', () => {
+        invalidateSavedShortLink();
+        if (shareUrlInput) {
+          shareUrlInput.value = buildShareableUrl();
+        }
+      });
+
+      saveShortLinkBtn?.addEventListener('click', async () => {
+        const orderedIds = getOrderedSelectedIds();
+        if (orderedIds.length === 0) {
+          setShortLinkStatus('Selecione ao menos um item antes de salvar o link curto.', 'warn');
+          return;
+        }
+
+        const rawSlug = shortSlugInput ? shortSlugInput.value : '';
+        const slug = normalizeSlug(rawSlug);
+        if (shortSlugInput && rawSlug.trim() !== '') {
+          shortSlugInput.value = slug;
+        }
+        const note = shortNoteInput ? shortNoteInput.value.trim() : '';
+
+        if (saveShortLinkBtn) saveShortLinkBtn.disabled = true;
+        if (saveShortLinkLabel) saveShortLinkLabel.textContent = 'Salvando...';
+        setShortLinkStatus('Salvando recorte no servidor...', 'neutral');
+
+        try {
+          const response = await fetch('/api/cv.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify({
+              slug,
+              profile_key: activeProfile,
+              selected_items: orderedIds,
+              note
+            })
+          });
+
+          const contentType = response.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            throw new Error('API_UNAVAILABLE');
+          }
+
+          const data = await response.json();
+          if (!response.ok || !data || !data.ok || !data.slug) {
+            throw new Error(data?.error || 'API_ERROR');
+          }
+
+          savedShortSlug = data.slug;
+          if (shortSlugInput) shortSlugInput.value = savedShortSlug;
+          if (shareUrlInput) shareUrlInput.value = buildShareableUrl();
+          setShortLinkStatus(`Link curto salvo com sucesso: https://2qns.com/cv/?s=${savedShortSlug}`, 'success');
+        } catch (err) {
+          savedShortSlug = null;
+          if (shareUrlInput) shareUrlInput.value = buildQueryShareableUrl();
+          const msg = err instanceof Error ? err.message : '';
+          if (msg && msg !== 'API_UNAVAILABLE' && msg !== 'API_ERROR' && !msg.includes('Failed to fetch')) {
+            setShortLinkStatus(`${msg} Link por query string mantido como fallback.`, 'warn');
+          } else {
+            setShortLinkStatus('API PHP indisponível neste ambiente — fallback automático por query string mantido.', 'warn');
+          }
+        } finally {
+          if (saveShortLinkBtn) saveShortLinkBtn.disabled = false;
+          if (saveShortLinkLabel) saveShortLinkLabel.textContent = 'Salvar Link Curto';
+        }
+      });
+
+      copyShareBtn?.addEventListener('click', async () => {
+        const urlToCopy = shareUrlInput ? shareUrlInput.value : buildShareableUrl();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(urlToCopy);
+          } else if (shareUrlInput) {
+            shareUrlInput.select();
+            document.execCommand('copy');
+          }
+          if (copyShareLabel) {
+            copyShareLabel.textContent = 'Link copiado!';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyShareLabel.textContent = 'Copiar Link Compartilhável';
+            }, 2200);
+          }
+        } catch {
+          if (shareUrlInput) {
+            shareUrlInput.select();
+            document.execCommand('copy');
+          }
+        }
+      });
+
+      window.addEventListener('popstate', applyFromUrl);
+      applyFromUrl();
+    })();
+  </script>
+</HubLayout>
+
+<style>
+  .cv-section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .preset-btn {
+    background-color: var(--bg-canvas);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .preset-btn:hover {
+    border-color: #A1A1AA;
+    color: var(--text-primary);
+  }
+
+  .preset-btn.is-active {
+    background-color: #18181B;
+    border-color: #18181B;
+    color: #FAFAFA;
+  }
+
+  @media print {
+    .cv-section-title {
+      font-size: 11.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      text-decoration: none !important;
+      color: var(--text-primary) !important;
+    }
+  }
+</style>

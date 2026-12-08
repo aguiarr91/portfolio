@@ -1,0 +1,264 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../layouts/HubLayout.astro';
+import { PILLARS, formatDatePtBR, type PillarTheme } from '../utils/pillars';
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const recentPosts = allPosts.slice(0, 3);
+
+const pillarList: {
+  id: PillarTheme;
+  eyebrow: string;
+  title: string;
+  href: string;
+  cta: string;
+}[] = [
+  {
+    id: 'profissional',
+    eyebrow: '01 · Carreira',
+    title: 'Profissional',
+    href: '/cv/',
+    cta: 'Explorar currículo'
+  },
+  {
+    id: 'academico',
+    eyebrow: '02 · Pesquisa',
+    title: 'Acadêmico',
+    href: '/academico/',
+    cta: 'Ver produção acadêmica'
+  },
+  {
+    id: 'hobbies',
+    eyebrow: '03 · Autoral',
+    title: 'Hobbies',
+    href: '/hobbies/',
+    cta: 'Abrir laboratório'
+  }
+];
+---
+
+<HubLayout
+  title="aguiarr."
+  description="Rafael Aguiar — Business Intelligence, Engenharia de Dados & Sistemas Interativos. Hub pessoal com currículo dinâmico, estudos acadêmicos, games e blog."
+  theme="neutro"
+>
+  <!-- Hero Compacto no Topo Escuro (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div class="max-w-2xl space-y-3">
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA] leading-tight">
+          Rafael Aguiar
+        </h1>
+
+        <p class="font-display text-base sm:text-lg font-semibold text-zinc-300 max-w-2xl">
+          Business Intelligence, Engenharia de Dados &amp; Sistemas Interativos
+        </p>
+
+        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+          Supervisor de BI e desenvolvedor em São Paulo. Este hub reúne minha trajetória em dados
+          corporativos, pesquisas em gestão e projetos autorais de games e narrativa.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <a
+            href="/cv/"
+            class="inline-flex items-center gap-2 rounded-md bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-white transition-colors"
+          >
+            <span>Currículo</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/blog/"
+            class="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-4 py-2 text-sm font-medium text-[#FAFAFA] hover:bg-zinc-800 transition-colors"
+          >
+            <span>Ler blog</span>
+          </a>
+        </div>
+      </div>
+
+      <img
+        src="/images/avatar-pro.jpg"
+        alt="Retrato de Rafael Aguiar"
+        width="144"
+        height="192"
+        class="w-32 h-44 md:w-36 md:h-48 rounded-2xl object-cover object-top border border-zinc-700/80 shadow-xl shrink-0"
+      />
+    </div>
+  </div>
+
+  <!-- Os 3 Pilares do Hub -->
+  <section aria-labelledby="pilares-heading" class="space-y-5">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          arquitetura do hub
+        </p>
+        <h2 id="pilares-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Os três pilares
+        </h2>
+      </div>
+      <p class="text-sm text-[var(--text-secondary)]">
+        Cada área assume sua própria identidade cromática ao navegar.
+      </p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {pillarList.map((pillar) => (
+        <a
+          href={pillar.href}
+          data-theme={pillar.id}
+          class="group surface-card rounded-lg p-5 flex flex-col justify-between transition-colors hover:border-[var(--accent-light)]"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="badge-accent inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium">
+                <span
+                  class="h-1.5 w-1.5 rounded-full"
+                  style="background-color: var(--accent-light);"
+                  aria-hidden="true"
+                />
+                <span>{pillar.eyebrow}</span>
+              </span>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-light)] transition-colors">
+              {pillar.title}
+            </h3>
+
+            {pillar.id === 'profissional' && (
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Pipelines ETL em Python/SQL, modelagem analítica, dashboards executivos e 5 anos de liderança técnica em BI.
+              </p>
+            )}
+            {pillar.id === 'academico' && (
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Conclusão em Gestão Empresarial (FATEC Tatuapé), estudos em arquitetura de informação, IA aplicada e metodologias de pesquisa.
+              </p>
+            )}
+            {pillar.id === 'hobbies' && (
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                Desenvolvimento de jogos indie (<em>Marmita Express</em>), bots procedurais (<em>Trunfinho</em>), ficção especulativa urbana e colecionismo.
+              </p>
+            )}
+          </div>
+
+          <div
+            class="mt-5 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs font-medium"
+            style="color: var(--accent-light);"
+          >
+            <span>{pillar.cta}</span>
+            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Últimas do Blog -->
+  <section aria-labelledby="blog-heading" class="mt-14 space-y-5">
+    <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          blog
+        </p>
+        <h2 id="blog-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Últimas do blog
+        </h2>
+      </div>
+      <a
+        href="/blog/"
+        class="font-mono text-xs font-medium hover:underline underline-offset-4"
+        style="color: var(--accent-light);"
+      >
+        ver blog ({allPosts.length}) →
+      </a>
+    </div>
+
+    <div class="space-y-3">
+      {recentPosts.map((post) => {
+        const pillar = PILLARS[post.data.theme];
+        return (
+          <article
+            data-theme={post.data.theme}
+            class="surface-card rounded-lg p-5 transition-colors hover:border-[var(--accent-light)]"
+          >
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2.5">
+              <span class="badge-accent inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium">
+                <span
+                  class="h-1.5 w-1.5 rounded-full"
+                  style="background-color: var(--accent-light);"
+                  aria-hidden="true"
+                />
+                <span>{pillar.label}</span>
+              </span>
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="font-mono text-xs text-[var(--text-secondary)]"
+              >
+                {formatDatePtBR(post.data.pubDate)}
+              </time>
+              {post.data.readingTime && (
+                <span class="font-mono text-xs text-[var(--text-secondary)]">
+                  · {post.data.readingTime}
+                </span>
+              )}
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
+              <a
+                href={`/blog/${post.id}/`}
+                class="hover:text-[var(--accent-light)] transition-colors"
+              >
+                {post.data.title}
+              </a>
+            </h3>
+
+            <p class="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              {post.data.description}
+            </p>
+
+            {post.data.tags.length > 0 && (
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {post.data.tags.map((tag) => (
+                  <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Banner discreto de Consultoria -->
+  <section
+    aria-labelledby="consultoria-cta-heading"
+    data-theme="profissional"
+    class="mt-14 surface-card rounded-lg p-5 sm:p-6 border-l-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+    style="border-left-color: var(--accent-light);"
+  >
+    <div class="space-y-1 max-w-xl">
+      <p class="font-mono text-xs uppercase tracking-wider" style="color: var(--accent-light);">
+        consultoria &amp; projetos sob demanda
+      </p>
+      <h2 id="consultoria-cta-heading" class="font-display text-lg font-bold text-[var(--text-primary)]">
+        Precisa estruturar dados, BI ou automações na sua operação?
+      </h2>
+      <p class="text-sm text-[var(--text-secondary)]">
+        Veja as frentes de atuação em ETL, dashboards executivos e IA aplicada ou envie uma mensagem direta.
+      </p>
+    </div>
+
+    <a
+      href="/cv/servicos/"
+      class="inline-flex items-center gap-2 rounded-md bg-[#18181B] px-4 py-2 text-sm font-semibold text-[#FAFAFA] hover:bg-zinc-800 transition-colors shrink-0 self-start sm:self-center"
+    >
+      <span>Ver consultoria</span>
+      <span style="color: var(--accent-dark);" aria-hidden="true">→</span>
+    </a>
+  </section>
+</HubLayout>

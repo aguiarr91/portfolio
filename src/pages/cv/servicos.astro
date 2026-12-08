@@ -1,0 +1,292 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+import cv from '../../data/cv.json';
+---
+
+<HubLayout
+  title="Consultoria & Contato"
+  description="Consultoria e projetos sob demanda em Engenharia de Dados, Pipelines ETL, BI e Automação com IA Aplicada — Rafael Aguiar."
+  theme="profissional"
+  subNav={PILLAR_SUBNAV.profissional}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="space-y-2.5 max-w-2xl">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+          <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+          <span>pilar profissional · projetos sob demanda</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+          Consultoria &amp; Contato
+        </h1>
+
+        <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+          Atuação pontual ou contínua para equipes que precisam estruturar dados, automatizar
+          rotinas analíticas e acelerar decisões com entregas limpas e documentadas.
+        </p>
+
+        <div class="pt-1.5">
+          <SocialLinks />
+        </div>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href="/cv/"
+          class="inline-flex items-center gap-2 rounded-md border border-zinc-700 px-4 py-2 text-xs sm:text-sm font-medium text-[#FAFAFA] hover:bg-zinc-800 transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Ver currículo</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frentes de Consultoria -->
+  <section aria-labelledby="frentes-heading" class="space-y-5">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        serviços
+      </p>
+      <h2 id="frentes-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Consultoria &amp; Projetos sob Demanda
+      </h2>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      <article class="surface-card rounded-lg p-5 border-t-2 space-y-2.5" style="border-top-color: var(--accent-light);">
+        <span class="badge-accent inline-block rounded px-2 py-0.5 text-[11px] font-medium">
+          01 · DADOS &amp; ETL
+        </span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+          Arquitetura de Dados &amp; Pipelines ETL
+        </h3>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          Pipelines em Python e SQL, tratamento de bases legadas, integração de ERPs e automação
+          confiável de rotinas analíticas.
+        </p>
+      </article>
+
+      <article class="surface-card rounded-lg p-5 border-t-2 space-y-2.5" style="border-top-color: var(--accent-light);">
+        <span class="badge-accent inline-block rounded px-2 py-0.5 text-[11px] font-medium">
+          02 · ANALYTICS
+        </span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+          Dashboards Executivos &amp; BI
+        </h3>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          Modelagem de KPIs, relatórios gerenciais, simuladores de orçamento e painéis focados em
+          clareza e eficiência operacional.
+        </p>
+      </article>
+
+      <article class="surface-card rounded-lg p-5 border-t-2 space-y-2.5" style="border-top-color: var(--accent-light);">
+        <span class="badge-accent inline-block rounded px-2 py-0.5 text-[11px] font-medium">
+          03 · AUTOMAÇÃO
+        </span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+          Automação &amp; IA Aplicada
+        </h3>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          Bots corporativos, web scrapers, pipelines de documentação com RAG e fluxos inteligentes
+          integrados às ferramentas do time.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Formulário de Contato -->
+  <section aria-labelledby="contato-heading" class="mt-12">
+    <div class="surface-card rounded-lg p-6 sm:p-7">
+      <div class="mb-5 space-y-1">
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          contato direto
+        </p>
+        <h2 id="contato-heading" class="font-display text-xl font-bold text-[var(--text-primary)]">
+          Fale sobre seu projeto
+        </h2>
+        <p class="text-sm text-[var(--text-secondary)]">
+          Envie um resumo do desafio ou demanda. A mensagem é enviada diretamente para{' '}
+          <a href={`mailto:${cv.contact.email}`} class="font-mono text-xs underline underline-offset-4" style="color: var(--accent-light);">
+            {cv.contact.email}
+          </a>.
+        </p>
+      </div>
+
+      <form id="contact-form" class="space-y-4" novalidate>
+        <!-- Honeypot anti-spam -->
+        <div class="hidden" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="contact-name" class="block font-mono text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+              Nome *
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              maxlength="120"
+              placeholder="Seu nome"
+              class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+            />
+          </div>
+
+          <div>
+            <label for="contact-email" class="block font-mono text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+              E-mail *
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              maxlength="180"
+              placeholder="voce@empresa.com"
+              class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="contact-subject" class="block font-mono text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            Assunto
+          </label>
+          <input
+            id="contact-subject"
+            name="subject"
+            type="text"
+            maxlength="160"
+            placeholder="Ex.: Consultoria em BI, Pipeline ETL ou Automação"
+            class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)]"
+          />
+        </div>
+
+        <div>
+          <label for="contact-message" class="block font-mono text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+            Mensagem *
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            minlength="5"
+            maxlength="5000"
+            placeholder="Descreva brevemente o contexto, objetivo e prazo desejado..."
+            class="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-zinc-400 focus:outline-none focus:border-[var(--accent-light)] resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-1">
+          <button
+            id="contact-submit-btn"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-md bg-[#18181B] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] hover:bg-zinc-800 cursor-pointer transition-colors disabled:opacity-50"
+          >
+            <span id="contact-submit-label">Enviar mensagem</span>
+            <span style="color: var(--accent-dark);" aria-hidden="true">→</span>
+          </button>
+
+          <p id="contact-feedback" class="hidden font-mono text-xs" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const contactForm = document.getElementById('contact-form');
+      const contactSubmitBtn = document.getElementById('contact-submit-btn');
+      const contactSubmitLabel = document.getElementById('contact-submit-label');
+      const contactFeedback = document.getElementById('contact-feedback');
+
+      function setContactFeedback(message, tone) {
+        if (!contactFeedback) return;
+        contactFeedback.textContent = message;
+        contactFeedback.classList.remove('hidden', 'text-[#0D9488]', 'text-[#D97706]', 'text-red-600');
+        if (tone === 'success') {
+          contactFeedback.classList.add('text-[#0D9488]');
+        } else if (tone === 'error') {
+          contactFeedback.classList.add('text-red-600');
+        } else {
+          contactFeedback.classList.add('text-[#D97706]');
+        }
+      }
+
+      contactForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!(contactForm instanceof HTMLFormElement)) return;
+
+        const formData = new FormData(contactForm);
+        const body = {
+          name: String(formData.get('name') || '').trim(),
+          email: String(formData.get('email') || '').trim(),
+          subject: String(formData.get('subject') || '').trim(),
+          message: String(formData.get('message') || '').trim(),
+          website: String(formData.get('website') || '').trim()
+        };
+
+        if (body.name.length < 2) {
+          setContactFeedback('Informe seu nome (mínimo 2 caracteres).', 'error');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+          setContactFeedback('Informe um endereço de e-mail válido.', 'error');
+          return;
+        }
+        if (body.message.length < 5) {
+          setContactFeedback('Escreva uma mensagem com pelo menos 5 caracteres.', 'error');
+          return;
+        }
+
+        if (contactSubmitBtn) contactSubmitBtn.disabled = true;
+        if (contactSubmitLabel) contactSubmitLabel.textContent = 'Enviando...';
+        setContactFeedback('Enviando mensagem...', 'neutral');
+
+        try {
+          const response = await fetch('/api/contact.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+
+          const contentType = response.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            throw new Error('API_UNAVAILABLE');
+          }
+
+          const data = await response.json();
+          if (!response.ok || !data || !data.ok) {
+            throw new Error(data?.error || 'Não foi possível enviar a mensagem.');
+          }
+
+          contactForm.reset();
+          setContactFeedback(data.message || 'Mensagem enviada com sucesso! Retornarei em breve.', 'success');
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : '';
+          if (msg === 'API_UNAVAILABLE' || msg.includes('Failed to fetch')) {
+            setContactFeedback('Serviço PHP indisponível neste ambiente. Envie diretamente para contato@aguiarr.com.', 'neutral');
+          } else {
+            setContactFeedback(msg || 'Erro ao enviar mensagem. Tente novamente.', 'error');
+          }
+        } finally {
+          if (contactSubmitBtn) contactSubmitBtn.disabled = false;
+          if (contactSubmitLabel) contactSubmitLabel.textContent = 'Enviar mensagem';
+        }
+      });
+    })();
+  </script>
+</HubLayout>

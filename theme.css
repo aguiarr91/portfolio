@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+
+:root {
+    /* Superfícies Base (Sistema Híbrido) */
+    --bg-header: #18181B;
+    /* Grafite Carvão */
+    --bg-canvas: #FAF9F6;
+    /* Papel Quente */
+    --bg-surface: #FFFFFF;
+    /* Cards e superfícies elevadas */
+    --border-subtle: #E4E4E7;
+    /* Divisores sutis */
+
+    /* Tipografia */
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --text-inverse: #FAFAFA;
+
+    /* Tema Padrão: Profissional (Âmbar) */
+    --accent-light: #D97706;
+    /* Uso sobre Papel Quente (#FAF9F6) */
+    --accent-dark: #F59E0B;
+    /* Uso sobre Grafite Carvão (#18181B) */
+    --accent-soft: #FEF3C7;
+    /* Fundo de badges e tags */
+}
+
+/* Pilar Acadêmico (Verde Petróleo) */
+[data-theme="academico"] {
+    --accent-light: #0D9488;
+    --accent-dark: #2DD4BF;
+    --accent-soft: #CCFBF1;
+}
+
+/* Pilar Hobbies & Projetos Autorais (Magenta Elétrico) */
+[data-theme="hobbies"] {
+    --accent-light: #DB2777;
+    --accent-dark: #EC4899;
+    --accent-soft: #FCE7F3;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+code,
+pre,
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}

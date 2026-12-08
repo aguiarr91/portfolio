@@ -1,0 +1,252 @@
+---
+import '../styles/theme.css';
+import SocialLinks from '../components/SocialLinks.astro';
+import type { LayoutTheme, SubNavItem } from '../utils/pillars';
+
+export interface Props {
+  title: string;
+  description?: string;
+  theme?: LayoutTheme;
+  width?: 'hub' | 'reading';
+  subNav?: SubNavItem[];
+}
+
+const {
+  title,
+  description = 'Hub pessoal de Aguiar — atuação profissional, produção acadêmica, hobbies e blog.',
+  theme = 'profissional',
+  width = 'hub',
+  subNav
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+
+interface NavItem {
+  label: string;
+  href: string;
+  dotColor?: string;
+  isActive: boolean;
+}
+
+const navItems: NavItem[] = [
+  {
+    label: 'Início',
+    href: '/',
+    isActive: normalizedPath === '/'
+  },
+  {
+    label: 'Currículo',
+    href: '/cv/',
+    dotColor: '#F59E0B',
+    isActive: normalizedPath === '/cv/' || normalizedPath.startsWith('/cv/')
+  },
+  {
+    label: 'Acadêmico',
+    href: '/academico/',
+    dotColor: '#2DD4BF',
+    isActive: normalizedPath === '/academico/' || normalizedPath.startsWith('/academico/')
+  },
+  {
+    label: 'Hobbies',
+    href: '/hobbies/',
+    dotColor: '#EC4899',
+    isActive: normalizedPath === '/hobbies/' || normalizedPath.startsWith('/hobbies/')
+  },
+  {
+    label: 'Blog',
+    href: '/blog/',
+    isActive: normalizedPath === '/blog/' || normalizedPath.startsWith('/blog/')
+  }
+];
+
+const hasHero = Astro.slots.has('hero');
+const containerClass = width === 'reading' ? 'max-w-[680px]' : 'max-w-[960px]';
+const fullTitle = title === 'aguiarr.' ? 'aguiarr.' : `${title} — aguiarr.`;
+const canonicalUrl = new URL(normalizedPath, Astro.site ?? 'https://aguiarr.com');
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{fullTitle}</title>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-soft)] selection:text-[var(--text-primary)]">
+    <!-- Header & Âncora Superior (#18181B) -->
+    <header class="no-print bg-[var(--bg-header)] text-[var(--text-inverse)] border-b border-zinc-800/90 relative z-40">
+      <div class="mx-auto max-w-[960px] px-5 sm:px-6">
+        <div class="flex h-16 items-center justify-between gap-4">
+          <a
+            href="/"
+            class="font-mono text-xl font-bold tracking-tight text-[#FAFAFA] hover:opacity-90 transition-opacity inline-flex items-baseline"
+            aria-label="aguiarr. — Página inicial"
+          >
+            <span>aguiar</span><span style="color: var(--accent-dark);">r</span><span>.</span>
+          </a>
+
+          <!-- Navegação Desktop -->
+          <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                style={item.isActive ? 'border-bottom-color: var(--accent-dark);' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-t-md border-b-2 px-3 py-1.5 font-mono text-[14px] font-medium transition-colors',
+                  item.isActive
+                    ? 'bg-[#27272A] text-[#FAFAFA]'
+                    : 'border-transparent text-zinc-400 hover:bg-[#27272A]/50 hover:text-[#FAFAFA]'
+                ]}
+              >
+                {item.dotColor && (
+                  <span
+                    class="h-2 w-2 rounded-full shrink-0"
+                    style={`background-color: ${item.dotColor};`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+
+          <!-- Botão Menu Mobile -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center rounded-md border border-zinc-700 px-2.5 py-1.5 font-mono text-xs text-zinc-200 hover:bg-zinc-800 transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            menu
+          </button>
+        </div>
+
+        <!-- Navegação Mobile -->
+        <nav
+          id="mobile-nav"
+          aria-label="Navegação mobile"
+          class="hidden md:hidden border-t border-zinc-800 py-3"
+        >
+          <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={item.isActive ? 'page' : undefined}
+                style={item.isActive ? 'border-bottom-color: var(--accent-dark);' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-t-md border-b-2 px-3 py-2 font-mono text-[14px] font-medium transition-colors',
+                  item.isActive
+                    ? 'bg-[#27272A] text-[#FAFAFA]'
+                    : 'border-transparent text-zinc-400 hover:bg-[#27272A]/60 hover:text-[#FAFAFA]'
+                ]}
+              >
+                {item.dotColor && (
+                  <span
+                    class="h-2 w-2 rounded-full shrink-0"
+                    style={`background-color: ${item.dotColor};`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Faixa Hero Escura Opcional (altura padronizada em todas as páginas) -->
+    {hasHero && (
+      <section class="no-print bg-[var(--bg-header)] text-[var(--text-inverse)] border-b border-zinc-800">
+        <div class:list={['mx-auto px-5 sm:px-6 min-h-[240px] md:min-h-[270px] flex flex-col justify-center py-10', containerClass]}>
+          <slot name="hero" />
+        </div>
+      </section>
+    )}
+
+    <!-- Barra de Sub-navegação Contextual (oculta no @media print) -->
+    {subNav && subNav.length > 0 && (
+      <nav
+        aria-label="Sub-navegação da seção"
+        class="no-print bg-white border-b border-zinc-200 sticky top-0 z-20"
+      >
+        <div class="mx-auto max-w-4xl px-5 sm:px-6">
+          <div class="flex items-center gap-6 overflow-x-auto">
+            {subNav.map((item) => {
+              const itemNormalized = item.href.endsWith('/') ? item.href : `${item.href}/`;
+              const isSubActive = normalizedPath === itemNormalized;
+              return (
+                <a
+                  href={item.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  style={isSubActive ? 'border-bottom-color: var(--accent-light);' : undefined}
+                  class:list={[
+                    'py-3.5 text-sm whitespace-nowrap border-b-2 transition-colors',
+                    isSubActive
+                      ? 'text-[#18181B] font-semibold'
+                      : 'border-transparent text-zinc-500 font-medium hover:text-[#18181B]'
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+    )}
+
+    <!-- Área de Leitura / Canvas (#FAF9F6) -->
+    <main class="flex-1 w-full">
+      <div class:list={['mx-auto px-5 sm:px-6 py-10 sm:py-12 print:max-w-none print:px-0 print:py-0', containerClass]}>
+        <slot />
+      </div>
+    </main>
+
+    <!-- Âncora Inferior / Footer (#18181B) -->
+    <footer class="no-print bg-[var(--bg-header)] text-[var(--text-inverse)] border-t border-zinc-800 mt-auto">
+      <div class="mx-auto max-w-[960px] px-5 sm:px-6 py-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1">
+            <a
+              href="/"
+              class="font-mono text-base font-bold tracking-tight text-[#FAFAFA] inline-flex items-baseline"
+            >
+              <span>aguiar</span><span style="color: var(--accent-dark);">r</span><span>.</span>
+            </a>
+            <p class="text-xs text-zinc-400">
+              Hub digital pessoal — Profissional, Acadêmico e Hobbies.
+            </p>
+          </div>
+
+          <SocialLinks />
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-zinc-800/80 font-mono text-xs text-zinc-500">
+          <span>© 2026 aguiarr.com</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (toggle && mobileNav) {
+        toggle.addEventListener('click', () => {
+          const isHidden = mobileNav.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isHidden));
+          toggle.textContent = isHidden ? 'menu' : 'fechar';
+        });
+      }
+    </script>
+  </body>
+</html>

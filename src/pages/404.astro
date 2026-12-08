@@ -1,0 +1,65 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+---
+
+<HubLayout
+  title="Página não encontrada (404)"
+  description="O endereço acessado não foi encontrado em aguiarr.com."
+  theme="profissional"
+  width="reading"
+>
+  <div class="py-8 sm:py-14">
+    <section class="surface-card rounded-lg p-7 sm:p-10 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="badge-accent rounded px-2.5 py-1 text-xs font-bold tracking-wider">
+          HTTP 404
+        </span>
+        <span class="font-mono text-xs text-[var(--text-secondary)]">
+          rota não encontrada
+        </span>
+      </div>
+
+      <div class="space-y-2.5">
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+          Esta página não existe por aqui.
+        </h1>
+        <p class="text-base text-[var(--text-secondary)] leading-relaxed">
+          O link pode estar desatualizado ou o endereço foi digitado incorretamente.
+          Você pode voltar ao início ou ir diretamente para um dos pilares do hub.
+        </p>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-opacity hover:opacity-90"
+          style="background-color: #18181B;"
+        >
+          <span>Voltar ao início</span>
+          <span style="color: var(--accent-dark);" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-zinc-400 transition-colors"
+        >
+          <span>Ver blog</span>
+        </a>
+      </div>
+
+      <div class="pt-5 border-t border-[var(--border-subtle)] flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+        <a href="/cv/" class="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          <span class="h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true" />
+          <span>/cv/</span>
+        </a>
+        <a href="/academico/" class="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          <span class="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+          <span>/academico/</span>
+        </a>
+        <a href="/hobbies/" class="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          <span class="h-2 w-2 rounded-full bg-[#DB2777]" aria-hidden="true" />
+          <span>/hobbies/</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</HubLayout>

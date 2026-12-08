@@ -1,0 +1,162 @@
+[
+  {
+    "category": "discos",
+    "title": "...Like Clockwork",
+    "creator": "Queens of the Stone Age",
+    "year": 2013,
+    "tag": "Alt Rock",
+    "note": "Clima noturno, peso emocional e arranjos cirúrgicos — referência constante para ritmo e atmosfera.",
+    "cover": "https://coverartarchive.org/release-group/98e6bb5e-cbe4-4129-a05b-d71f932a5030/front-500",
+    "link": "https://musicbrainz.org/release-group/98e6bb5e-cbe4-4129-a05b-d71f932a5030"
+  },
+  {
+    "category": "discos",
+    "title": "Songs for the Deaf",
+    "creator": "Queens of the Stone Age",
+    "year": 2002,
+    "tag": "Stoner Rock",
+    "note": "Conceito de viagem pelo deserto entre estações de rádio, com bateria implacável do começo ao fim.",
+    "cover": "https://coverartarchive.org/release-group/cbffb669-c390-3a4d-b46f-1be8ea934b03/front-500",
+    "link": "https://musicbrainz.org/release-group/cbffb669-c390-3a4d-b46f-1be8ea934b03"
+  },
+  {
+    "category": "discos",
+    "title": "In Rainbows",
+    "creator": "Radiohead",
+    "year": 2007,
+    "tag": "Art Rock",
+    "note": "Equilíbrio preciso entre calor orgânico, polirritmia e melancolia contida para sessões longas de código.",
+    "cover": "/images/shelf/in-rainbows.jpg",
+    "link": ""
+  },
+  {
+    "category": "discos",
+    "title": "Discovery",
+    "creator": "Daft Punk",
+    "year": 2001,
+    "tag": "French House",
+    "note": "Texturas eletrônicas nostálgicas e construção de narrativa visual-sonora que ainda soa futurista.",
+    "cover": "/images/shelf/discovery.jpg",
+    "link": ""
+  },
+  {
+    "category": "filmes-series",
+    "title": "Blade Runner 2049",
+    "creator": "Denis Villeneuve",
+    "year": 2017,
+    "tag": "Sci-Fi · Filme",
+    "note": "Aula de escala arquitetônica, silêncio e storytelling ambiental em ficção especulativa urbana.",
+    "cover": "/images/shelf/blade-runner-2049.jpg",
+    "link": ""
+  },
+  {
+    "category": "filmes-series",
+    "title": "Ruptura (Severance)",
+    "creator": "Dan Erickson & Ben Stiller",
+    "year": 2022,
+    "tag": "Thriller · Série",
+    "note": "Sátira corporativa afiada construída sobre geometria limpa, estranhamento burocrático e mistério.",
+    "cover": "/images/shelf/severance.jpg",
+    "link": ""
+  },
+  {
+    "category": "filmes-series",
+    "title": "Akira",
+    "creator": "Katsuhiro Otomo",
+    "year": 1988,
+    "tag": "Cyberpunk · Animação",
+    "note": "Energia visual de metrópole em colapso — referência direta de ritmo urbano, luz e movimento.",
+    "cover": "/images/shelf/akira.jpg",
+    "link": ""
+  },
+  {
+    "category": "filmes-series",
+    "title": "Andor",
+    "creator": "Tony Gilroy",
+    "year": 2022,
+    "tag": "Drama Sci-Fi · Série",
+    "note": "Roteiro paciente, tensão política e diálogos precisos que tratam a construção de mundo com seriedade.",
+    "cover": "/images/shelf/andor.jpg",
+    "link": ""
+  },
+  {
+    "category": "livros",
+    "title": "A Cidade & A Cidade",
+    "creator": "China Miéville",
+    "year": 2009,
+    "tag": "Ficção Especulativa",
+    "note": "Duas cidades sobrepostas no mesmo espaço físico — inspiração direta para pensar o estranho no cotidiano urbano.",
+    "cover": "/images/shelf/the-city-and-the-city.jpg",
+    "link": ""
+  },
+  {
+    "category": "livros",
+    "title": "Neuromancer",
+    "creator": "William Gibson",
+    "year": 1984,
+    "tag": "Cyberpunk",
+    "note": "Prosa densa, gíria tecnológica e uma imaginação de redes que moldou toda uma estética de sistemas.",
+    "cover": "/images/shelf/neuromancer.jpg",
+    "link": ""
+  },
+  {
+    "category": "livros",
+    "title": "Morfologia do Conto Maravilhoso",
+    "creator": "Vladimir Propp",
+    "year": 1928,
+    "tag": "Narratologia",
+    "note": "Decomposição quase algorítmica de narrativas que conversa diretamente com design de jogos e roteiros.",
+    "cover": "/images/shelf/morfologia-propp.jpg",
+    "link": ""
+  },
+  {
+    "category": "livros",
+    "title": "Designing Data-Intensive Applications",
+    "creator": "Martin Kleppmann",
+    "year": 2017,
+    "tag": "Engenharia",
+    "note": "O livro técnico que transforma intuição solta sobre bancos e pipelines em modelos mentais sólidos.",
+    "cover": "/images/shelf/ddia.jpg",
+    "link": ""
+  },
+  {
+    "category": "mangas-hqs",
+    "title": "Monster",
+    "creator": "Naoki Urasawa",
+    "year": 1994,
+    "tag": "Seinen · Mangá",
+    "note": "Suspense psicológico de fôlego longo, com personagens secundários humanos e controle magistral de tensão.",
+    "cover": "/images/shelf/monster.jpg",
+    "link": ""
+  },
+  {
+    "category": "mangas-hqs",
+    "title": "20th Century Boys",
+    "creator": "Naoki Urasawa",
+    "year": 1999,
+    "tag": "Mistério · Mangá",
+    "note": "Memória de infância, conspiração e saltos temporais entrelaçados como um grande quebra-cabeça narrativo.",
+    "cover": "/images/shelf/20th-century-boys.jpg",
+    "link": ""
+  },
+  {
+    "category": "mangas-hqs",
+    "title": "Watchmen",
+    "creator": "Alan Moore & Dave Gibbons",
+    "year": 1986,
+    "tag": "Graphic Novel · HQ",
+    "note": "Grid rigoroso de nove quadros, documentos anexos e metanarrativa — referência máxima de edição visual.",
+    "cover": "/images/shelf/watchmen.jpg",
+    "link": ""
+  },
+  {
+    "category": "mangas-hqs",
+    "title": "Blame!",
+    "creator": "Tsutomu Nihei",
+    "year": 1997,
+    "tag": "Sci-Fi · Mangá",
+    "note": "Diálogo mínimo e megaestruturas labirínticas: prova de que o cenário sozinho consegue conduzir uma história.",
+    "cover": "/images/shelf/blame.jpg",
+    "link": ""
+  }
+]

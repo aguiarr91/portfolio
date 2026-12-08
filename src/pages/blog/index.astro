@@ -1,0 +1,190 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLARS, formatDatePtBR } from '../../utils/pillars';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<HubLayout
+  title="Blog"
+  description="Blog e ensaios curtos de aguiarr.com organizados entre os pilares Profissional, Acadêmico e Hobbies."
+  theme="neutro"
+>
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>blog · {posts.length} publicações</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Blog &amp; Ensaios Curtos
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Registros práticos de engenharia, fichamentos de estudo e relatos de experimentos.
+        Ao abrir cada texto, o site assume automaticamente o tema cromático do seu pilar.
+      </p>
+    </div>
+  </div>
+
+  <!-- Filtros por Pilar -->
+  <div class="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar publicações por pilar">
+    <button
+      type="button"
+      data-filter="all"
+      class="filter-btn is-active inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+    >
+      <span>Todos ({posts.length})</span>
+    </button>
+    <button
+      type="button"
+      data-filter="profissional"
+      class="filter-btn inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+    >
+      <span class="h-2 w-2 rounded-full bg-[#D97706]" aria-hidden="true" />
+      <span>Profissional</span>
+    </button>
+    <button
+      type="button"
+      data-filter="academico"
+      class="filter-btn inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+    >
+      <span class="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+      <span>Acadêmico</span>
+    </button>
+    <button
+      type="button"
+      data-filter="hobbies"
+      class="filter-btn inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs font-medium cursor-pointer transition-colors"
+    >
+      <span class="h-2 w-2 rounded-full bg-[#DB2777]" aria-hidden="true" />
+      <span>Hobbies</span>
+    </button>
+  </div>
+
+  <!-- Lista de Notas -->
+  <div id="posts-list" class="space-y-4">
+    {posts.map((post) => {
+      const pillar = PILLARS[post.data.theme];
+      return (
+        <article
+          data-theme={post.data.theme}
+          data-post-pillar={post.data.theme}
+          class="surface-card rounded-lg p-5 sm:p-6 transition-colors hover:border-[var(--accent-light)]"
+        >
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2.5">
+            <span class="badge-accent inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium">
+              <span
+                class="h-1.5 w-1.5 rounded-full"
+                style="background-color: var(--accent-light);"
+                aria-hidden="true"
+              />
+              <span>{pillar.label}</span>
+            </span>
+            <time
+              datetime={post.data.pubDate.toISOString()}
+              class="font-mono text-xs text-[var(--text-secondary)]"
+            >
+              {formatDatePtBR(post.data.pubDate)}
+            </time>
+            {post.data.readingTime && (
+              <span class="font-mono text-xs text-[var(--text-secondary)]">
+                · {post.data.readingTime}
+              </span>
+            )}
+          </div>
+
+          <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">
+            <a
+              href={`/blog/${post.id}/`}
+              class="hover:text-[var(--accent-light)] transition-colors"
+            >
+              {post.data.title}
+            </a>
+          </h2>
+
+          <p class="mt-2 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            {post.data.description}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border-subtle)]">
+            <div class="flex flex-wrap gap-1.5">
+              {post.data.tags.map((tag) => (
+                <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+
+            <a
+              href={`/blog/${post.id}/`}
+              class="font-mono text-xs font-medium hover:underline underline-offset-4"
+              style="color: var(--accent-light);"
+            >
+              ler post →
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Mini-assinatura do Autor -->
+  <aside
+    aria-label="Sobre o autor"
+    class="mt-10 surface-card rounded-lg p-4 sm:p-5 flex items-center gap-3.5"
+  >
+    <img
+      src="/images/avatar-casual.jpg"
+      alt="Rafael Aguiar"
+      width="40"
+      height="40"
+      loading="lazy"
+      class="w-10 h-10 rounded-full object-cover object-center border border-zinc-200 shrink-0"
+    />
+    <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+      Escrito por <strong class="font-semibold text-[var(--text-primary)]">Rafael Aguiar</strong> —
+      Supervisor de BI, desenvolvedor e escritor em São Paulo. Notas sobre dados, pesquisa, games e narrativa.
+    </p>
+  </aside>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('[data-post-pillar]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        cards.forEach((card) => {
+          const pillar = card.getAttribute('data-post-pillar');
+          const visible = selected === 'all' || pillar === selected;
+          card.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  </script>
+</HubLayout>
+
+<style>
+  .filter-btn {
+    background-color: var(--bg-surface);
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+    border-color: #A1A1AA;
+  }
+
+  .filter-btn.is-active {
+    background-color: #18181B;
+    border-color: #18181B;
+    color: #FAFAFA;
+  }
+</style>

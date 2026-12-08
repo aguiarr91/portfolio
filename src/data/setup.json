@@ -1,0 +1,62 @@
+{
+  "featured": [
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "role": "Gestão de Conhecimento & Escrita",
+      "badge": "USO CONTÍNUO",
+      "icon": "vault",
+      "description": "Base central de organização pessoal, notas de pesquisa, estruturação de narrativas, worldbuilding de jogos e inventários catalogados em Markdown.",
+      "tags": ["Markdown", "Local-first", "Worldbuilding", "Fichamentos"]
+    },
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "role": "Áudio & Biblioteca Musical",
+      "badge": "USO CONTÍNUO",
+      "icon": "audio",
+      "description": "Player de áudio minimalista e de alta fidelidade que acompanha o dia a dia há anos para ouvir e catalogar discos locais sem distrações.",
+      "tags": ["Hi-Fi", "Biblioteca Local", "Minimalismo", "Catalogação"]
+    }
+  ],
+  "categories": [
+    {
+      "id": "codigo-self-hosting",
+      "eyebrow": "desenvolvimento & operação",
+      "title": "Código & Self-Hosting",
+      "items": [
+        {
+          "id": "editors",
+          "name": "Zed & VS Code",
+          "role": "Editores & Desenvolvimento",
+          "icon": "code",
+          "description": "Ambiente ágil para desenvolvimento em Python, SQL, Astro e TypeScript.",
+          "tags": ["Python", "SQL", "Astro", "TypeScript"]
+        },
+        {
+          "id": "linux-docker",
+          "name": "Linux Server & Docker",
+          "role": "Infraestrutura Pessoal",
+          "icon": "server",
+          "description": "Servidor dedicado rodando serviços em Python, bots interativos e automações contínuas.",
+          "tags": ["Linux", "Docker", "Self-Hosting", "Automação"]
+        }
+      ]
+    },
+    {
+      "id": "gamedev-narrativa",
+      "eyebrow": "criação interativa",
+      "title": "Game Dev & Narrativa",
+      "items": [
+        {
+          "id": "game-engines",
+          "name": "Unreal Engine 5 & RPG Maker",
+          "role": "Motores de Jogo",
+          "icon": "gamepad",
+          "description": "Ferramentas de prototipagem de mecânicas, sistemas de combate e design narrativo.",
+          "tags": ["Unreal Engine 5", "Blueprints", "RPG Maker", "Prototipagem"]
+        }
+      ]
+    }
+  ]
+}

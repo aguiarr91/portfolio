@@ -1,0 +1,120 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLARS, formatDatePtBR } from '../../utils/pillars';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post }
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const pillar = PILLARS[post.data.theme];
+---
+
+<HubLayout
+  title={post.data.title}
+  description={post.data.description}
+  theme={post.data.theme}
+  width="reading"
+>
+  <!-- Cabeçalho Compacto de Leitura no Topo Escuro (#18181B) -->
+  <div slot="hero" class="w-full">
+    <a
+      href="/blog/"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400 hover:text-[#FAFAFA] transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>voltar para o blog</span>
+    </a>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-zinc-300">
+      <a
+        href={pillar.href}
+        class="inline-flex items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 hover:border-zinc-500 transition-colors"
+      >
+        <span
+          class="h-2 w-2 rounded-full"
+          style="background-color: var(--accent-dark);"
+          aria-hidden="true"
+        />
+        <span>{pillar.label}</span>
+      </a>
+      <time datetime={post.data.pubDate.toISOString()} class="text-zinc-400">
+        {formatDatePtBR(post.data.pubDate)}
+      </time>
+      {post.data.readingTime && (
+        <span class="text-zinc-400">· {post.data.readingTime} de leitura</span>
+      )}
+    </div>
+
+    <h1 class="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA] leading-snug">
+      {post.data.title}
+    </h1>
+
+    <p class="mt-3 text-base text-zinc-300 leading-relaxed">
+      {post.data.description}
+    </p>
+  </div>
+
+  <!-- Corpo do Artigo (Largura Máxima 680px) -->
+  <article class="prose-article">
+    <Content />
+  </article>
+
+  <!-- Tags e Navegação Final -->
+  <footer class="mt-12 pt-6 border-t border-[var(--border-subtle)] space-y-5">
+    {post.data.tags.length > 0 && (
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-xs text-[var(--text-secondary)]">tags:</span>
+        {post.data.tags.map((tag) => (
+          <span class="badge-accent rounded px-2 py-0.5 text-xs font-medium">
+            #{tag}
+          </span>
+        ))}
+      </div>
+    )}
+
+    <div class="surface-card rounded-lg p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3.5">
+        <img
+          src="/images/avatar-casual.jpg"
+          alt="Rafael Aguiar"
+          width="40"
+          height="40"
+          loading="lazy"
+          class="w-10 h-10 rounded-full object-cover object-center border border-zinc-200 shrink-0"
+        />
+        <div>
+          <p class="text-sm font-semibold text-[var(--text-primary)]">Rafael Aguiar</p>
+          <p class="text-xs text-[var(--text-secondary)]">
+            Dados, pesquisa e sistemas interativos · pilar <span class="font-medium text-[var(--text-primary)]">{pillar.label}</span>
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 font-mono text-xs font-medium shrink-0">
+        <a
+          href={pillar.href}
+          class="hover:underline underline-offset-4"
+          style="color: var(--accent-light);"
+        >
+          explorar {pillar.label.toLowerCase()} →
+        </a>
+        <a
+          href="/blog/"
+          class="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        >
+          ver blog
+        </a>
+      </div>
+    </div>
+  </footer>
+</HubLayout>

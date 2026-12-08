@@ -1,0 +1,141 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+
+const stories = [
+  {
+    code: 'CONTO 01',
+    title: 'Gregório',
+    status: 'Revisão editorial',
+    setting: 'Centro Expandido · São Paulo',
+    synopsis:
+      'Ambientado na engrenagem silenciosa de repartições, corredores de escritórios e trajetos repetidos, acompanha o instante em que pequenas rotinas burocráticas começam a exibir fissuras sutis para o estranho e o fantástico.',
+    themes: ['Estranhamento Cotidiano', 'Burocracia & Memória', 'Ritmo Contido']
+  },
+  {
+    code: 'CONTO 02',
+    title: 'Lia',
+    status: 'Em lapidação',
+    setting: 'Espaços Públicos · Metrópole',
+    synopsis:
+      'Narrativa de atmosfera urbana centrada em percepção, espaços de passagem e anomalias discretas no tecido da cidade — construída por camadas de detalhe visual e silêncios entre diálogos.',
+    themes: ['Atmosfera Urbana', 'Espaço & Identidade', 'Storytelling Ambiental']
+  }
+];
+
+const craftNotes = [
+  {
+    title: 'São Paulo como personagem e mecanismo',
+    body: 'Em vez de usar cenários futuristas distantes, o ponto de partida é a cidade real — concreto, sinalização, horários de transporte, prédios comerciais e o contraste entre hiper-eficiência e acaso.'
+  },
+  {
+    title: 'Estruturas formais (Propp & Arquitetura de Cenas)',
+    body: 'Estudo como funções narrativas clássicas, viradas de ponto de vista e economia de exposição sustentam tanto contos literários quanto roteiros interativos para jogos.'
+  },
+  {
+    title: 'O estranho sem excesso de explicação',
+    body: 'A força da ficção especulativa urbana está na contenção: deixar que o leitor monte o sistema por trás da anomalia a partir de pistas concretas no ambiente.'
+  }
+];
+---
+
+<HubLayout
+  title="Ficção Especulativa — Hobbies"
+  description="Hotsite de escrita especulativa urbana de Rafael Aguiar — contos Gregório e Lia, ambientação em São Paulo e notas de estrutura narrativa."
+  theme="hobbies"
+  subNav={PILLAR_SUBNAV.hobbies}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>escrita autoral · ficção especulativa urbana</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Ficção Especulativa Urbana
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Contos e estudos narrativos ambientados em São Paulo — explorando o limite entre a rotina
+        concreta da metrópole e o insólito, em diálogo direto com o trabalho em roteiro para games.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contos em Destaque: Gregório e Lia -->
+  <section aria-labelledby="contos-heading" class="space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        narrativas curtas
+      </p>
+      <h2 id="contos-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Contos em desenvolvimento
+      </h2>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {stories.map((story) => (
+        <article class="surface-card rounded-xl p-6 flex flex-col justify-between border-l-4" style="border-left-color: var(--accent-light);">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium">
+                {story.code}
+              </span>
+              <span class="font-mono text-[11px] text-[var(--text-secondary)]">
+                {story.status}
+              </span>
+            </div>
+
+            <h3 class="mt-3 font-display text-2xl font-bold text-[var(--text-primary)]">
+              <em>{story.title}</em>
+            </h3>
+
+            <p class="mt-1 font-mono text-xs" style="color: var(--accent-light);">
+              {story.setting}
+            </p>
+
+            <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+              {story.synopsis}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-1.5">
+            {story.themes.map((theme) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {theme}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Ambientação & Notas sobre Estrutura Narrativa -->
+  <section aria-labelledby="oficio-heading" class="mt-12 space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        caderno de ofício
+      </p>
+      <h2 id="oficio-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Ambientação em São Paulo &amp; estrutura narrativa
+      </h2>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {craftNotes.map((note, idx) => (
+        <article class="surface-card rounded-lg p-5 space-y-2.5 border-t-2" style="border-top-color: var(--accent-light);">
+          <span class="font-mono text-[11px] font-bold" style="color: var(--accent-light);">
+            0{idx + 1}
+          </span>
+          <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
+            {note.title}
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {note.body}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</HubLayout>
