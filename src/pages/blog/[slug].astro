@@ -83,22 +83,12 @@ const pillar = PILLARS[post.data.theme];
       </div>
     )}
 
-    <div class="surface-card rounded-lg p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-3.5">
-        <img
-          src="/images/avatar-casual.jpg"
-          alt="Rafael Aguiar"
-          width="40"
-          height="40"
-          loading="lazy"
-          class="w-10 h-10 rounded-full object-cover object-center border border-zinc-200 shrink-0"
-        />
-        <div>
-          <p class="text-sm font-semibold text-[var(--text-primary)]">Rafael Aguiar</p>
-          <p class="text-xs text-[var(--text-secondary)]">
-            Dados, pesquisa e sistemas interativos · pilar <span class="font-medium text-[var(--text-primary)]">{pillar.label}</span>
-          </p>
-        </div>
+    <div class="surface-card rounded-lg p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold text-[var(--text-primary)]">Rafael Aguiar</p>
+        <p class="text-xs text-[var(--text-secondary)]">
+          Dados, pesquisa e sistemas interativos · pilar <span class="font-medium text-[var(--text-primary)]">{pillar.label}</span>
+        </p>
       </div>
       <div class="flex flex-wrap gap-3 font-mono text-xs font-medium shrink-0">
         <a

@@ -1,0 +1,241 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV, formatDatePtBR } from '../../utils/pillars';
+
+const hobbyPosts = (await getCollection('blog'))
+  .filter((post) => post.data.theme === 'hobbies')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const stories = [
+  {
+    code: 'CONTO 01',
+    title: 'Gregório',
+    status: 'Revisão editorial',
+    setting: 'Centro Expandido · São Paulo',
+    synopsis:
+      'Ambientado na engrenagem silenciosa de repartições, corredores de escritórios e trajetos repetidos, acompanha o instante em que pequenas rotinas burocráticas começam a exibir fissuras sutis para o estranho e o fantástico.',
+    themes: ['Estranhamento Cotidiano', 'Burocracia & Memória', 'Ritmo Contido']
+  },
+  {
+    code: 'CONTO 02',
+    title: 'Lia',
+    status: 'Em lapidação',
+    setting: 'Espaços Públicos · Metrópole',
+    synopsis:
+      'Narrativa de atmosfera urbana centrada em percepção, espaços de passagem e anomalias discretas no tecido da cidade — construída por camadas de detalhe visual e silêncios entre diálogos.',
+    themes: ['Atmosfera Urbana', 'Espaço & Identidade', 'Storytelling Ambiental']
+  }
+];
+
+const narrativeNotes = [
+  {
+    code: 'ESTRUTURA 01',
+    title: 'Morfologia de Vladimir Propp',
+    body: 'Uso as 31 funções narrativas como grade de decomposição de eventos: útil tanto para mapear viradas em contos curtos quanto para estruturar missões e progressão sistêmica em jogos.'
+  },
+  {
+    code: 'ESTRUTURA 02',
+    title: 'Jornada da Heroína & Transformação Interna',
+    body: 'Em contraponto ao arco puramente externo de conquista, estudo a jornada da heroína como modelo de reconciliação de identidade, pertencimento e tensão entre o íntimo e o institucional.'
+  },
+  {
+    code: 'ESTRUTURA 03',
+    title: 'Tragédia & Consequência Irreversível',
+    body: 'O peso dramático nasce quando escolhas coerentes produzem custos reais. A estrutura trágica ajuda a calibrar conflito, ritmo de revelação e finais que permanecem após a última linha.'
+  },
+  {
+    code: 'AMBIENTAÇÃO',
+    title: 'São Paulo como Cenário Especulativo',
+    body: 'Concreto, sinalização de metrô, horários rígidos e encontros anônimos oferecem matéria-prima concreta para ficção especulativa sem depender de excesso de exposição.'
+  }
+];
+
+const creativeEssays = [
+  {
+    year: '2026',
+    kind: 'Ensaio Narrativo',
+    title: 'Storytelling ambiental no transporte coletivo: o que os avisos e mapas dizem sem diálogo',
+    status: 'Caderno em aberto'
+  },
+  {
+    year: '2026',
+    kind: 'Nota de Ofício',
+    title: 'Do conto linear ao roteiro ramificado: o que muda quando o leitor controla o tempo da cena',
+    status: 'Rascunho estruturado'
+  }
+];
+---
+
+<HubLayout
+  title="Escrita — Hobbies"
+  description="Escrita especulativa urbana de Rafael Aguiar — contos Gregório e Lia, notas de estrutura narrativa (Propp, jornada da heroína, tragédia) e ensaios criativos."
+  theme="hobbies"
+  subNav={PILLAR_SUBNAV.hobbies}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>pilar hobbies · escrita</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Escrita &amp; Ficção Especulativa
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Contos de ficção especulativa urbana ambientados em São Paulo, cadernos de estrutura
+        narrativa e ensaios criativos em diálogo com o roteiro para jogos.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contos: Gregório e Lia -->
+  <section aria-labelledby="contos-heading" class="space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        ficção especulativa urbana
+      </p>
+      <h2 id="contos-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Contos em desenvolvimento
+      </h2>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {stories.map((story) => (
+        <article class="rounded-lg bg-white border border-[#E4E4E7] border-l-4 p-6 flex flex-col justify-between" style="border-left-color: var(--accent-light);">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="badge-accent rounded px-2 py-0.5 text-[11px] font-medium">
+                {story.code}
+              </span>
+              <span class="font-mono text-[11px] text-[var(--text-secondary)]">
+                {story.status}
+              </span>
+            </div>
+
+            <h3 class="mt-3 font-display text-2xl font-bold text-[#18181B]">
+              <em>{story.title}</em>
+            </h3>
+
+            <p class="mt-1 font-mono text-xs text-[#DB2777]">
+              {story.setting}
+            </p>
+
+            <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+              {story.synopsis}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-1.5">
+            {story.themes.map((theme) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {theme}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Notas de Estrutura Narrativa -->
+  <section aria-labelledby="estrutura-heading" class="mt-12 space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        teoria aplicada · ofício
+      </p>
+      <h2 id="estrutura-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Notas de estrutura narrativa
+      </h2>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {narrativeNotes.map((note) => (
+        <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#DB2777] p-5 space-y-2">
+          <span class="badge-accent inline-block rounded px-2 py-0.5 text-[10px] font-bold tracking-wider">
+            {note.code}
+          </span>
+          <h3 class="font-display text-base font-bold text-[#18181B]">
+            {note.title}
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {note.body}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Ensaios Criativos -->
+  <section aria-labelledby="ensaios-criativos-heading" class="mt-12 space-y-4">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        caderno de ensaios
+      </p>
+      <h2 id="ensaios-criativos-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Ensaios criativos
+      </h2>
+    </div>
+
+    <div class="space-y-3">
+      {creativeEssays.map((essay) => (
+        <article class="surface-card rounded-lg p-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span class="badge-accent rounded px-2 py-0.5 font-medium">{essay.kind}</span>
+              <span class="text-[var(--text-secondary)]">{essay.year}</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-[#18181B]">
+              {essay.title}
+            </h3>
+          </div>
+          <span class="font-mono text-xs font-medium text-[#DB2777] shrink-0">
+            {essay.status}
+          </span>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Publicações do Blog (pilar hobbies) -->
+  {hobbyPosts.length > 0 && (
+    <section aria-labelledby="blog-hobbies-heading" class="mt-12 space-y-4">
+      <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+            blog · hobbies
+          </p>
+          <h2 id="blog-hobbies-heading" class="font-display text-xl font-bold text-[var(--text-primary)]">
+            Textos publicados
+          </h2>
+        </div>
+        <a href="/blog/" class="font-mono text-xs font-medium text-[#DB2777] hover:underline underline-offset-4">
+          ver blog →
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        {hobbyPosts.map((post) => (
+          <article class="surface-card rounded-lg p-5 transition-colors hover:border-[#DB2777]">
+            <div class="flex items-center gap-3 font-mono text-xs text-[var(--text-secondary)] mb-2">
+              <span class="badge-accent rounded px-2 py-0.5 font-medium">Hobbies</span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDatePtBR(post.data.pubDate)}
+              </time>
+              {post.data.readingTime && <span>· {post.data.readingTime}</span>}
+            </div>
+            <h3 class="font-display text-lg font-bold text-[#18181B]">
+              <a href={`/blog/${post.id}/`} class="hover:text-[#DB2777] transition-colors">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-1.5 text-sm text-[var(--text-secondary)]">
+              {post.data.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</HubLayout>

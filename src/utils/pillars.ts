@@ -12,16 +12,17 @@ export const PILLAR_SUBNAV: Record<PillarTheme, SubNavItem[]> = {
     { label: 'Consultoria & Contato', href: '/cv/servicos/' }
   ],
   academico: [
-    { label: 'Formação & Cursos', href: '/academico/' },
-    { label: 'Pesquisa & Fichamentos', href: '/academico/pesquisa/' }
+    { label: 'Visão Geral', href: '/academico/' },
+    { label: 'Graduação & Técnico', href: '/academico/formacao/' },
+    { label: 'Cursos & Especializações', href: '/academico/cursos/' },
+    { label: 'Certificações', href: '/academico/certificacoes/' }
   ],
   hobbies: [
     { label: 'Visão Geral', href: '/hobbies/' },
-    { label: 'Marmita Express', href: '/hobbies/marmita-express/' },
-    { label: 'Trunfinho', href: '/hobbies/trunfinho/' },
-    { label: 'Ficção', href: '/hobbies/ficcao/' },
-    { label: 'Estante Cultural', href: '/hobbies/estante/' },
-    { label: 'Setup & Ferramentas', href: '/hobbies/setup/' }
+    { label: 'Game Dev', href: '/hobbies/gamedev/' },
+    { label: 'Escrita', href: '/hobbies/escrita/' },
+    { label: 'Estante', href: '/hobbies/estante/' },
+    { label: 'Setup', href: '/hobbies/setup/' }
   ]
 };
 

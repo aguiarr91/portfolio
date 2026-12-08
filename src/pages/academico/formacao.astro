@@ -1,0 +1,150 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+---
+
+<HubLayout
+  title="Acadêmico — Graduação & Técnico"
+  description="Eixos institucionais de formação de Rafael Aguiar — FATEC Tatuapé (Gestão Empresarial), ETEC-SP (Ensino Técnico) e FATEC-SP (Análise e Desenvolvimento de Sistemas)."
+  theme="academico"
+  subNav={PILLAR_SUBNAV.academico}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>pilar acadêmico · graduação &amp; técnico</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Graduação &amp; Ensino Técnico
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Os três eixos institucionais que compõem minha bagagem formal — unindo visão estratégica de
+        negócios, prática técnica aplicada e base sólida em computação.
+      </p>
+    </div>
+  </div>
+
+  <!-- Eixos Institucionais de Formação -->
+  <section aria-labelledby="formacao-eixos-heading" class="space-y-5">
+    <div class="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          trajetória institucional
+        </p>
+        <h2 id="formacao-eixos-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Eixos de Formação
+        </h2>
+      </div>
+      <span class="font-mono text-xs text-[var(--text-secondary)]">3 instituições</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- 1. FATEC Tatuapé -->
+      <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#0D9488] p-6 flex flex-col justify-between">
+        <div>
+          <div class="mb-3.5">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#CCFBF1] text-[#0D9488]">
+              EM CONCLUSÃO · 2026
+            </span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-[#18181B] leading-snug">
+            FATEC Tatuapé
+          </h3>
+          <p class="mt-1 text-sm font-medium text-[#0D9488]">
+            Tecnologia em Gestão Empresarial
+          </p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Visão sistêmica de negócios, estratégia organizacional e gestão orientada a dados,
+            conectando processos corporativos, finanças e inteligência analítica.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {['Estratégia', 'Finanças', 'Sistemas de Informação', 'Gestão por Dados'].map((tag) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-[#E4E4E7] flex items-center justify-between font-mono text-[11px]">
+          <span class="text-[var(--text-secondary)]">Victor Civita</span>
+          <span class="font-semibold text-[#18181B]">Dez/2026</span>
+        </div>
+      </article>
+
+      <!-- 2. ETEC-SP -->
+      <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#0D9488] p-6 flex flex-col justify-between">
+        <div>
+          <div class="mb-3.5">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#CCFBF1] text-[#0D9488]">
+              CONCLUÍDO
+            </span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-[#18181B] leading-snug">
+            ETEC-SP
+          </h3>
+          <p class="mt-1 text-sm font-medium text-[#0D9488]">
+            Ensino Técnico
+          </p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Fundamentação técnica e prática aplicada, com foco em método, resolução de problemas
+            reais e disciplina operacional desde a formação inicial.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {['Prática Aplicada', 'Fundamentos Técnicos', 'Projetos'].map((tag) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-[#E4E4E7] flex items-center justify-between font-mono text-[11px]">
+          <span class="text-[var(--text-secondary)]">Formação técnica</span>
+          <span class="font-semibold text-[#18181B]">Diplomado</span>
+        </div>
+      </article>
+
+      <!-- 3. FATEC-SP -->
+      <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#18181B] p-6 flex flex-col justify-between">
+        <div>
+          <div class="mb-3.5">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-zinc-100 text-zinc-700">
+              BASE EM COMPUTAÇÃO
+            </span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-[#18181B] leading-snug">
+            FATEC-SP
+          </h3>
+          <p class="mt-1 text-sm font-medium text-zinc-700">
+            Análise e Desenvolvimento de Sistemas
+          </p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Fundamentos de algoritmos, lógica de programação e bancos de dados que embasam a
+            atuação atual em engenharia de dados, pipelines ETL e automação.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {['Algoritmos', 'Lógica', 'Bancos de Dados', 'Engenharia'].map((tag) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-[#E4E4E7] flex items-center justify-between font-mono text-[11px]">
+          <span class="text-[var(--text-secondary)]">Computação &amp; Dados</span>
+          <span class="font-semibold text-[#18181B]">Fundamentos</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</HubLayout>

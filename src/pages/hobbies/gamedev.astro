@@ -1,0 +1,379 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+
+const marmitaPillars = [
+  {
+    code: 'PILAR 01',
+    title: 'Ritmo & Percurso sobre Trilhos',
+    description:
+      'Entregas cronometradas entre estações lotadas, baldeações imprevisíveis e gestão de tempo sob o pulso da hora do rush paulistana.'
+  },
+  {
+    code: 'PILAR 02',
+    title: 'Narrativa Interativa & Encontros',
+    description:
+      'Passageiros recorrentes, diálogos ramificados e pequenas escolhas éticas que alteram rotas, relacionamentos e desdobramentos da semana.'
+  },
+  {
+    code: 'PILAR 03',
+    title: 'Estética Urbana 2D / 2.5D',
+    description:
+      'Direção visual inspirada na sinalização, azulejos, plataformas e contraste entre luz fluorescente e concreto do metrô de São Paulo.'
+  }
+];
+
+const conceptGallery = [
+  {
+    id: 'CONCEPT 01',
+    title: 'Estação & Plataforma — Hora do Rush',
+    caption: 'Estudo de composição 2.5D, leitura de profundidade e fluxo de multidão.',
+    image: '/images/hobbies/marmita-concept-01.webp'
+  },
+  {
+    id: 'CONCEPT 02',
+    title: 'Interior do Vagão & Diálogos',
+    caption: 'Enquadramento de cenas narrativas, balões de fala e storytelling ambiental.',
+    image: '/images/hobbies/marmita-concept-02.webp'
+  },
+  {
+    id: 'CONCEPT 03',
+    title: 'Mapa de Baldeações & HUD',
+    caption: 'Interface minimalista inspirada no mapa esquemático das linhas de metrô.',
+    image: '/images/hobbies/marmita-concept-03.webp'
+  }
+];
+
+const marmitaMilestones = [
+  { label: 'Game Design Document (GDD) & Pitch Deck', status: 'Concluído', done: true },
+  { label: 'Estrutura narrativa, personagens e primeiro ato', status: 'Concluído', done: true },
+  { label: 'Protótipo jogável em navegador (HTML5 / Canvas)', status: 'Em evolução', done: true },
+  { label: 'Vertical Slice em Unreal Engine 5 (2.5D)', status: 'Em produção', done: false }
+];
+
+const rarities = [
+  { tier: '01', name: 'Comum', rate: '48%', color: '#71717A', note: 'Base do baralho e cartas iniciais de coleção.' },
+  { tier: '02', name: 'Incomum', rate: '26%', color: '#0D9488', note: 'Atributos mais especializados para sinergias.' },
+  { tier: '03', name: 'Rara', rate: '14%', color: '#2563EB', note: 'Bordas distintas e picos fortes em um atributo.' },
+  { tier: '04', name: 'Épica', rate: '7%', color: '#9333EA', note: 'Cartas-chave que viram rodadas decisivas.' },
+  { tier: '05', name: 'Lendária', rate: '4%', color: '#D97706', note: 'Distribuição restrita e status de elite.' },
+  { tier: '06', name: 'Mítica / Sazonal', rate: '1%', color: '#DB2777', note: 'Edições limitadas ligadas a eventos e chefes.' }
+];
+
+const sampleCards = [
+  {
+    code: 'TR-042',
+    name: 'Capivara Tática',
+    rarity: 'Rara',
+    accent: '#2563EB',
+    stats: [
+      { k: 'ATQ', v: 74 },
+      { k: 'DEF', v: 88 },
+      { k: 'VEL', v: 62 },
+      { k: 'CAR', v: 95 }
+    ]
+  },
+  {
+    code: 'TR-198',
+    name: 'Pombo de Sé',
+    rarity: 'Épica',
+    accent: '#9333EA',
+    stats: [
+      { k: 'ATQ', v: 85 },
+      { k: 'DEF', v: 66 },
+      { k: 'VEL', v: 94 },
+      { k: 'CAR', v: 79 }
+    ]
+  },
+  {
+    code: 'TR-317',
+    name: 'Café Expresso 00h',
+    rarity: 'Lendária',
+    accent: '#F59E0B',
+    stats: [
+      { k: 'ATQ', v: 91 },
+      { k: 'DEF', v: 72 },
+      { k: 'VEL', v: 98 },
+      { k: 'CAR', v: 89 }
+    ]
+  },
+  {
+    code: 'TR-404',
+    name: 'Chefe: O Engarrafamento',
+    rarity: 'Mítica',
+    accent: '#EC4899',
+    stats: [
+      { k: 'ATQ', v: 96 },
+      { k: 'DEF', v: 99 },
+      { k: 'VEL', v: 18 },
+      { k: 'CAR', v: 92 }
+    ]
+  }
+];
+
+const enginePrototypes = [
+  {
+    engine: 'UNREAL ENGINE 5',
+    title: 'Estudos de Câmera 2.5D & Blueprints',
+    description:
+      'Protótipos desenvolvidos durante a formação no HUB Sampa Games explorando movimentação lateral, gatilhos de diálogo, iluminação urbana e câmera híbrida.',
+    tags: ['Blueprints', 'Paper2D / 2.5D', 'Level Design']
+  },
+  {
+    engine: 'RPG MAKER MV / VX ACE',
+    title: 'Sistemas de Combate & Balanceamento',
+    description:
+      'Laboratório de curvas de dano, gestão de recursos por turno, eventos condicionais e testes rápidos de ritmo narrativo sem sobrecarga de engine.',
+    tags: ['Turn-Based', 'Balanceamento', 'Eventos']
+  }
+];
+---
+
+<HubLayout
+  title="Game Dev — Hobbies"
+  description="Projetos de jogos e sistemas interativos de Rafael Aguiar — Marmita Express, Trunfinho Bot e protótipos em Unreal Engine 5 e RPG Maker."
+  theme="hobbies"
+  subNav={PILLAR_SUBNAV.hobbies}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>pilar hobbies · game dev</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Game Dev &amp; Sistemas Interativos
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Projetos independentes que unem design de sistemas, geração procedural e narrativa urbana —
+        de protótipos jogáveis no metrô de São Paulo a card games rodando em servidor Linux.
+      </p>
+    </div>
+  </div>
+
+  <!-- 1. MARMITA EXPRESS -->
+  <section id="marmita-express" aria-labelledby="marmita-heading" class="space-y-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-3">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          projeto 01 · jogo indie 2D/2.5D
+        </p>
+        <h2 id="marmita-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Marmita Express
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        <span class="badge-accent rounded px-2 py-0.5 font-medium">Unreal Engine 5</span>
+        <span class="rounded border border-[var(--border-subtle)] bg-white px-2 py-0.5 text-[var(--text-secondary)]">HTML5 / Canvas</span>
+      </div>
+    </div>
+
+    <div class="surface-card rounded-lg p-6 border-l-4 space-y-2.5" style="border-left-color: var(--accent-light);">
+      <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
+        Entregas quentes antes que a próxima porta se feche
+      </h3>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        Ambientado no metrô de São Paulo, <strong>Marmita Express</strong> transforma cada trajeto
+        entre estações em uma corrida tática contra o relógio e um recorte humano da cidade. Entre
+        baldeações apertadas, imprevistos na linha e conversas breves de vagão, o jogador equilibra
+        velocidade, cuidado com os pedidos e escolhas narrativas.
+      </p>
+    </div>
+
+    <!-- Pilares de Gameplay -->
+    <div class="grid gap-4 md:grid-cols-3">
+      {marmitaPillars.map((pillar) => (
+        <article class="surface-card rounded-lg p-5 border-t-[3px] border-t-[#DB2777] space-y-2">
+          <span class="badge-accent inline-block rounded px-2 py-0.5 text-[10px] font-bold">
+            {pillar.code}
+          </span>
+          <h3 class="font-display text-base font-bold text-[var(--text-primary)]">
+            {pillar.title}
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            {pillar.description}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Galeria de Concept Art -->
+    <div class="grid gap-4 md:grid-cols-3">
+      {conceptGallery.map((slot, index) => (
+        <figure class="group surface-card rounded-lg overflow-hidden">
+          <div class="relative aspect-video bg-[#18181B] overflow-hidden border-b border-[var(--border-subtle)]">
+            <div class="absolute inset-0 p-4 flex flex-col justify-between select-none">
+              <svg class="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <path d="M0 45H320M0 90H320M0 135H320M80 0V180M160 0V180M240 0V180" stroke="#EC4899" stroke-width="0.6" />
+                {index === 0 && <rect x="44" y="54" width="232" height="72" rx="6" stroke="#EC4899" stroke-width="1.4" stroke-dasharray="5 4" />}
+                {index === 1 && <circle cx="160" cy="90" r="44" stroke="#EC4899" stroke-width="1.4" stroke-dasharray="5 4" />}
+                {index === 2 && <path d="M36 132L116 62L196 112L284 48" stroke="#EC4899" stroke-width="1.8" />}
+              </svg>
+              <span class="relative font-mono text-[10px] uppercase tracking-wider text-[#EC4899]">
+                {slot.id}
+              </span>
+              <span class="relative font-mono text-[11px] text-zinc-300">
+                Concept art
+              </span>
+            </div>
+            <img
+              src={slot.image}
+              alt={slot.title}
+              loading="lazy"
+              onerror="this.classList.add('hidden')"
+              class="relative z-10 h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <figcaption class="p-3.5 space-y-1">
+            <p class="font-display text-xs sm:text-sm font-bold text-[var(--text-primary)]">{slot.title}</p>
+            <p class="text-xs text-[var(--text-secondary)]">{slot.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <!-- Status de Desenvolvimento -->
+    <div class="surface-card rounded-lg divide-y divide-[var(--border-subtle)]">
+      {marmitaMilestones.map((item) => (
+        <div class="p-3.5 sm:px-5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span
+              class:list={[
+                'h-2 w-2 rounded-full shrink-0',
+                item.done ? 'bg-[#DB2777]' : 'border-2 border-[#DB2777] bg-transparent'
+              ]}
+              aria-hidden="true"
+            />
+            <span class="text-sm font-medium text-[var(--text-primary)]">{item.label}</span>
+          </div>
+          <span class="badge-accent rounded px-2 py-0.5 text-[10px] font-medium shrink-0">
+            {item.status}
+          </span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 2. TRUNFINHO BOT -->
+  <section id="trunfinho" aria-labelledby="trunfinho-heading" class="mt-14 pt-10 border-t border-[var(--border-subtle)] space-y-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-3">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+          projeto 02 · bot procedural no telegram
+        </p>
+        <h2 id="trunfinho-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+          Trunfinho Bot
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        <span class="badge-accent rounded px-2 py-0.5 font-medium">+400 Cartas</span>
+        <span class="rounded border border-[var(--border-subtle)] bg-white px-2 py-0.5 text-[var(--text-secondary)]">Python · SQLite/Postgres · Linux</span>
+      </div>
+    </div>
+
+    <div class="surface-card rounded-lg p-6 border-l-4 space-y-2.5" style="border-left-color: var(--accent-light);">
+      <h3 class="font-display text-lg font-bold text-[var(--text-primary)]">
+        Card game procedural inspirado em Super Trunfo com chefes sazonais
+      </h3>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+        Bot de batalha de cartas rodando continuamente em servidor Linux. Combina um catálogo de
+        mais de 400 cartas em pixel art geradas proceduralmente, sistema de 6 níveis de raridade,
+        economia de coleção e eventos periódicos com <strong>Chefes Sazonais</strong> cooperativos
+        nos grupos do Telegram.
+      </p>
+    </div>
+
+    <!-- Sistema de 6 Raridades -->
+    <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+      {rarities.map((r) => (
+        <div class="surface-card rounded-lg p-4 space-y-1.5 border-l-4" style={`border-left-color: ${r.color};`}>
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <span class="font-bold text-[var(--text-primary)]">{r.tier} · {r.name}</span>
+            <span class="rounded bg-[var(--bg-canvas)] border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
+              {r.rate}
+            </span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{r.note}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Vitrine Visual de Cartas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+      {sampleCards.map((card) => (
+        <article class="rounded-xl bg-[#18181B] text-[#FAFAFA] p-3.5 border border-zinc-800 flex flex-col justify-between" style={`border-top: 3px solid ${card.accent};`}>
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] mb-2.5">
+              <span class="text-zinc-400">{card.code}</span>
+              <span class="rounded px-1.5 py-0.5 font-semibold uppercase tracking-wider" style={`background-color: ${card.accent}22; color: ${card.accent};`}>
+                {card.rarity}
+              </span>
+            </div>
+
+            <div class="aspect-[4/3] rounded-md bg-zinc-900 border border-zinc-800 mb-3 flex items-center justify-center">
+              <svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="4" y="3" width="8" height="2" fill={card.accent} />
+                <rect x="3" y="5" width="10" height="6" fill={card.accent} opacity="0.85" />
+                <rect x="5" y="7" width="2" height="2" fill="#18181B" />
+                <rect x="9" y="7" width="2" height="2" fill="#18181B" />
+                <rect x="4" y="11" width="3" height="2" fill={card.accent} opacity="0.65" />
+                <rect x="9" y="11" width="3" height="2" fill={card.accent} opacity="0.65" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-sm font-bold text-[#FAFAFA] leading-snug mb-3">
+              {card.name}
+            </h3>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-1.5 pt-2.5 border-t border-zinc-800 font-mono text-[11px]">
+            {card.stats.map((st) => (
+              <div class="flex items-center justify-between rounded bg-zinc-900/90 px-2 py-1">
+                <dt class="text-zinc-400">{st.k}</dt>
+                <dd class="font-bold text-[#FAFAFA]">{st.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. PROTÓTIPOS EM UNREAL ENGINE & RPG MAKER -->
+  <section id="prototipos" aria-labelledby="prototipos-heading" class="mt-14 pt-10 border-t border-[var(--border-subtle)] space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        laboratório de engines
+      </p>
+      <h2 id="prototipos-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Protótipos em Unreal Engine &amp; RPG Maker
+      </h2>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {enginePrototypes.map((proto) => (
+        <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#DB2777] p-6 flex flex-col justify-between">
+          <div>
+            <span class="badge-accent inline-block rounded px-2 py-0.5 text-[10px] font-bold tracking-wider">
+              {proto.engine}
+            </span>
+            <h3 class="mt-3 font-display text-lg font-bold text-[#18181B]">
+              {proto.title}
+            </h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
+              {proto.description}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-1.5">
+            {proto.tags.map((tag) => (
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</HubLayout>

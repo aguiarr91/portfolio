@@ -1,0 +1,163 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import { PILLAR_SUBNAV } from '../../utils/pillars';
+---
+
+<HubLayout
+  title="Acadêmico — Certificações"
+  description="Certificações oficiais e exames de Rafael Aguiar — TOEIC Listening & Reading (980/990 pts), Black Belt Six Sigma e Green Belt Six Sigma pela RL&Associados."
+  theme="academico"
+  subNav={PILLAR_SUBNAV.academico}
+>
+  <!-- Hero Escuro Padronizado (#18181B) -->
+  <div slot="hero" class="w-full">
+    <div class="max-w-2xl space-y-3">
+      <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-300">
+        <span class="h-2 w-2 rounded-full" style="background-color: var(--accent-dark);" aria-hidden="true" />
+        <span>pilar acadêmico · certificações &amp; idiomas</span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#FAFAFA]">
+        Certificações &amp; Exames Oficiais
+      </h1>
+      <p class="text-base text-zinc-300 leading-relaxed max-w-2xl">
+        Credenciais verificáveis de proficiência em inglês e melhoria contínua — consolidando
+        comunicação técnica internacional e domínio estatístico de processos.
+      </p>
+    </div>
+  </div>
+
+  <!-- Destaque Principal: TOEIC 980 / 990 -->
+  <section aria-labelledby="toeic-heading" class="space-y-4">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        proficiência em idiomas
+      </p>
+      <h2 id="toeic-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Exame Internacional de Inglês
+      </h2>
+    </div>
+
+    <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#0D9488] p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#CCFBF1] text-[#0D9488]">
+              INGLÊS FLUENTE / AVANÇADO
+            </span>
+            <span class="font-mono text-xs text-[var(--text-secondary)]">Dez/2024</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-[#18181B]">
+            TOEIC Listening &amp; Reading Test
+          </h3>
+          <p class="text-sm font-medium text-[#0D9488]">
+            ETS (via Centro Paula Souza)
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-[#E4E4E7] bg-[#FAF9F6] px-4 py-3 text-left sm:text-right shrink-0">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+            pontuação total
+          </p>
+          <p class="font-mono text-2xl font-bold text-[#18181B]">
+            980 <span class="text-sm font-normal text-[var(--text-secondary)]">/ 990</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 pt-2 border-t border-[#E4E4E7]">
+        <div class="rounded-md bg-[#FAF9F6] border border-[#E4E4E7] p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">Listening</p>
+            <p class="text-xs text-[#0D9488] font-medium">Nota máxima atingida</p>
+          </div>
+          <span class="font-mono text-xl font-bold text-[#18181B]">495 <span class="text-xs font-normal text-zinc-400">/ 495</span></span>
+        </div>
+
+        <div class="rounded-md bg-[#FAF9F6] border border-[#E4E4E7] p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary)]">Reading</p>
+            <p class="text-xs text-[var(--text-secondary)]">Leitura técnica &amp; negócios</p>
+          </div>
+          <span class="font-mono text-xl font-bold text-[#18181B]">485 <span class="text-xs font-normal text-zinc-400">/ 495</span></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Certificações Lean Six Sigma (RL&Associados) -->
+  <section aria-labelledby="six-sigma-heading" class="mt-12 space-y-5">
+    <div class="border-b border-[var(--border-subtle)] pb-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+        excelência operacional &amp; estatística
+      </p>
+      <h2 id="six-sigma-heading" class="font-display text-2xl font-bold text-[var(--text-primary)]">
+        Lean Six Sigma — RL&amp;Associados
+      </h2>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <!-- Black Belt -->
+      <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#0D9488] p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#CCFBF1] text-[#0D9488]">
+              BLACK BELT · DMAIC
+            </span>
+            <span class="font-mono text-xs text-[var(--text-secondary)]">Fev/2026</span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-[#18181B]">
+            Formação Black Belt Six Sigma
+          </h3>
+          <p class="mt-1 text-sm font-medium text-[#0D9488]">
+            RL&amp;Associados
+          </p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Liderança de projetos de melhoria contínua em Lean Six Sigma, domínio completo do ciclo
+            DMAIC, controle estatístico, redução de variabilidade e otimização de processos
+            corporativos.
+          </p>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-1.5">
+          {['Lean Six Sigma', 'DMAIC', 'Análise Estatística', 'Otimização'].map((tag) => (
+            <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+
+      <!-- Green Belt -->
+      <article class="rounded-lg bg-white border border-[#E4E4E7] border-t-[3px] border-t-[#0D9488] p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center rounded px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase bg-[#CCFBF1] text-[#0D9488]">
+              GREEN BELT · DMAIC
+            </span>
+            <span class="font-mono text-xs text-[var(--text-secondary)]">Fev/2026</span>
+          </div>
+
+          <h3 class="font-display text-xl font-bold text-[#18181B]">
+            Formação Green Belt Six Sigma
+          </h3>
+          <p class="mt-1 text-sm font-medium text-[#0D9488]">
+            RL&amp;Associados
+          </p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Estruturação de diagnósticos operacionais, mapeamento de gargalos, medição de
+            capacidade de processos e condução disciplinada de melhorias orientadas a indicadores.
+          </p>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-[#E4E4E7] flex flex-wrap gap-1.5">
+          {['Lean Six Sigma', 'Mapeamento', 'DMAIC', 'Indicadores'].map((tag) => (
+            <span class="font-mono text-[11px] text-[var(--text-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded px-2 py-0.5">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</HubLayout>
